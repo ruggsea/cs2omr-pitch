@@ -76,3 +76,8 @@ table.bench tr.ours td{background:rgba(138,43,29,.08)}
 .stack{max-width:1300px}
 .pg{grid-template-columns:1fr 1.6fr}
 .eg-tag{font-size:.45em}
+
+.bar .num{font-size:1em}
+.bar{gap:.8em 1.6em}
+.table-note{}
+.bench td,.bench th{font-size:.95em}
