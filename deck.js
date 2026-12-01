@@ -106,6 +106,23 @@ function benchTable(B){
   h+=`</table><p class="small">${B.note||""}</p>`;
   document.getElementById("benchtable").innerHTML=h;
 }
+
+const COLS=[["olimpic_scanned","OLiMPiC scanned<br>1,396 lines"],["smb_dev2","SMB dev2<br>909 systems"],["drawn","OLiMPiC drawn<br>1,392 lines"],["lieder_pages","Lieder camera<br>pages"],["quartets_pages","Quartets camera<br>pages"],["imslp_piano","IMSLP piano<br>32 pages"]];
+const SHOW=[["ours_full","cs2omr (ours)"],["homr","homr 0.7.1"],["copista-28m","copista-28m"],["Zeus","Zeus"],["Transcoda","Transcoda"],["Audiveris","Audiveris"],["Legato 1","Legato 1"],["Legato 2","Legato 2"],["Cecilia","Cecilia-OMR"],["rokot","rokot-omr-2b"]];
+function pm(s){const m=String(s).replace(",","").match(/[\d.]+/); if(!m) return "n/a"; const v=parseFloat(m[0]); const ap=/about/.test(s)?"~":""; return ap+(v>=1000?(v/1000)+"B":v>=500?(v/1000).toFixed(2)+"B":v+"M");}
+function benchTable2(B){
+  let h=`<table class="bench"><tr><th>System</th><th>Params</th>${COLS.map(c=>`<th>${c[1]}</th>`).join("")}</tr>`;
+  for(const [k,label] of SHOW){
+    const r=B.rows.find(r=>(r.key||r.system).startsWith(k)||r.system.startsWith(k)); if(!r) continue;
+    const ours=r.key==="ours_full";
+    h+=`<tr class="${ours?"ours":""}"><td>${label}</td><td>${k==="homr"?"n/a":pm(r.params_m)}</td>`+COLS.map(([c])=>{
+      const x=r.cells[c]; if(!x||x.status!=="number"||x.value==null) return "<td>-</td>";
+      const star=ours&&(c==="lieder_pages")?"*":"";
+      return `<td class="${x.bold?"best":""}">${x.value.toFixed(3)}${star}</td>`;}).join("")+"</tr>";
+  }
+  h+=`</table><p class="small">OMR-NED, lower is better; - means not run or no public number. Bold: ours, same set, same scorer. * 24 development pages only, other systems 64. Quartets: four parts do not fit our piano format today.</p>`;
+  document.getElementById("benchtable").innerHTML=h;
+}
 function sizeChart(rows){
   const lo=Math.log(5), hi=Math.log(2200);
   document.getElementById("sizechart").innerHTML=`<div class="sizechart">`+rows.map(([n,m,o])=>{
@@ -122,8 +139,8 @@ function sizeChart(rows){
   for(const s of arch) aa.before(s); aa.remove();
   if(STRICT){const f=document.getElementById('smbfig'); if(f) f.remove();}
   const bj=await getJSON("media/benchmarks.json");
-  benchTable(bj&&bj.columns&&bj.rows? bj : BENCH);
-  sizeChart((bj&&bj.sizes)||SIZES);
+  if(bj&&bj.rows&&bj.rows[0]&&bj.rows[0].cells) benchTable2(bj); else benchTable(BENCH);
+  sizeChart(SIZES);
   const cs=["assets/cut/consort.jpg","assets/cut/weiss-oval.jpg","assets/cut/heaven.jpg"];
   document.querySelectorAll(".slides>section:not(.title-slide)").forEach((s,i)=>{const im=new Image();im.className="corner";im.alt="";im.loading="lazy";im.src=cs[i%3];s.append(im);});
   Reveal.initialize({hash:true,controls:true,progress:true,slideNumber:"c/t",transition:"fade",width:1400,height:800,margin:.04,plugins:[RevealNotes]});
