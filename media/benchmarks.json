@@ -6,6 +6,7 @@
   "drawn": "OLiMPiC drawn twins, 1,392 lines (OMR-NED, our scorer)",
   "lieder_pages": "Lieder camera, all 64 pages (OMR-NED, page level)",
   "imslp_piano": "IMSLP piano leaderboard, 32 pages (their OMR-NED)",
+  "ser_dev": "OLiMPiC scanned DEV lines, 1,396, official SER (authors' scorer, not our OMR-NED; not the test split)",
   "olimpic_official": "Official OLiMPiC scanned test, 1,493 systems (their SER)"
  },
  "rows": [
@@ -80,13 +81,17 @@
     },
     "lieder_pages": {
      "status": "number",
-     "value": 0.0922,
+     "value": 0.1088,
      "ours": true,
-     "like_for_like": false,
-     "n": 24,
-     "text": "0.0922 (24 of 64 pages, 1 start; 64-page number pending)",
-     "source": "data/eval/results/hero1.mix50.s0.avgB.beam8rerank.vreset.pr",
-     "bold": false
+     "like_for_like": true,
+     "n": 64,
+     "text": "0.1088, all 64 pages (24 development + 40 held-out pooled), 1 start; held-out 40 alone 0.1146 (ci95 0.064 to 0.232), development 24 alone 0.0922; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.s0.avgB.beam8rerank.vreset.pr/openscore-lieder-camera-test.test.json",
+      "data/eval/results/hero1.mix50.s0.avgB.beam8rerank.vreset.pr/openscore-lieder-camera-dev.tuning.json",
+      "pooled by worker pagestack"
+     ],
+     "bold": true
     },
     "imslp_piano": {
      "status": "submission pending (decided 2026-12-01, one submission, name cs2omr-dev-checkpoint)",
@@ -96,6 +101,93 @@
     "olimpic_official": {
      "status": "not run (our scorer has no SER; opening that split needs a decision)",
      "text": "not run (our scorer has no SER; opening that split needs a decision)",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
+    }
+   }
+  },
+  {
+   "system": "cs2omr, pooled (test-time scaling)",
+   "key": "ours_pool",
+   "params_m": "94",
+   "note": "3 beam-16 decodes per line",
+   "cells": {
+    "olimpic_scanned": {
+     "status": "number",
+     "value": 0.0839,
+     "values": [
+      0.0839
+     ],
+     "n": 1396,
+     "unit": "lines",
+     "text": "0.0839 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool",
+     "bold": true
+    },
+    "smb_dev2": {
+     "status": "number",
+     "value": 0.0769,
+     "values": [
+      0.0769
+     ],
+     "n": 909,
+     "unit": "systems",
+     "text": "0.0769 (3 beam-16 decodes per line, pooled), n=909 systems; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool",
+     "bold": true
+    },
+    "drawn": {
+     "status": "number",
+     "value": 0.0573,
+     "values": [
+      0.0573
+     ],
+     "n": 1392,
+     "unit": "lines",
+     "text": "0.0573 (3 beam-16 decodes per line, pooled), n=1,392 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool",
+     "bold": true
+    },
+    "lieder_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "imslp_piano": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "olimpic_official": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "number",
+     "value": 6.9,
+     "text": "SER 6.90 (ci 5.85 to 7.86), n=1,396 lines, drawn twins 4.98; ours re-linearized from MusicXML, costs about 0.4 point",
+     "source": "docs/reviews/olimpic_official_metric_1201.md; ops/ser_official.py (worker olimpicser; authors' ser_metric.py, pooled over lines, 1 run, development result, not audited)",
+     "metric": "SER",
      "bold": false
     }
    }
@@ -158,8 +250,13 @@
      "bold": true
     },
     "lieder_pages": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.0929,
+     "ours": true,
+     "like_for_like": false,
+     "n": 24,
+     "text": "0.0929 (24 of 64 pages, 1 run; 64-page number pending)",
+     "source": "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset.pr",
      "bold": false
     },
     "imslp_piano": {
@@ -170,6 +267,14 @@
     "olimpic_official": {
      "status": "not run",
      "text": "not run",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "number",
+     "value": 7.19,
+     "text": "SER 7.19 (ci 6.10 to 8.21), n=1,396 lines, drawn twins 5.30; re-linearized from MusicXML",
+     "source": "docs/reviews/olimpic_official_metric_1201.md; ops/ser_official.py (worker olimpicser; authors' ser_metric.py, pooled over lines, 1 run, development result, not audited)",
+     "metric": "SER",
      "bold": false
     }
    }
@@ -268,6 +373,11 @@
      "status": "not run",
      "text": "not run",
      "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
     }
    }
   },
@@ -350,6 +460,14 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "ser_dev": {
+     "status": "number",
+     "value": 17.18,
+     "text": "SER 17.18 (ci 14.65 to 19.94), n=1,396 lines, after MuseScore 3.6.2 re-export of its MusicXML (raw 80.7 is a format artefact); drawn twins 15.97 (ci 13.56 to 18.66, n=1,392, 1 without output), same method; our run, not audited",
+     "source": "docs/reviews/olimpic_official_metric_1201.md; ops/ser_official.py (worker olimpicser; authors' ser_metric.py, pooled over lines, 1 run, development result, not audited)",
+     "metric": "SER",
+     "bold": false
     }
    }
   },
@@ -425,6 +543,11 @@
     "olimpic_official": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
      "bold": false
     }
    }
@@ -502,6 +625,11 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
     }
    }
   },
@@ -574,6 +702,14 @@
      "metric": "SER",
      "like_for_like": false,
      "bold": false
+    },
+    "ser_dev": {
+     "status": "number",
+     "value": 15.59,
+     "text": "SER 15.59 on the same 1,396 dev lines, raw LMX, our run; published 17.72 is on the test split",
+     "source": "docs/reviews/olimpic_official_metric_1201.md; ops/ser_official.py (worker olimpicser; authors' ser_metric.py, pooled over lines, 1 run, development result, not audited)",
+     "metric": "SER",
+     "bold": false
     }
    }
   },
@@ -611,6 +747,11 @@
     "olimpic_official": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
      "bold": false
     }
    }
@@ -653,6 +794,11 @@
     "olimpic_official": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
      "bold": false
     }
    }
@@ -705,6 +851,11 @@
     "olimpic_official": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
      "bold": false
     }
    }
@@ -762,6 +913,11 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
     }
    }
   },
@@ -807,6 +963,11 @@
     "olimpic_official": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
      "bold": false
     }
    }
@@ -854,6 +1015,11 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
     }
    }
   },
@@ -895,6 +1061,11 @@
      "source": "arXiv 2505.12863 Table VII",
      "metric": "SER",
      "like_for_like": false,
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
      "bold": false
     }
    }
@@ -938,6 +1109,11 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
     }
    }
   },
@@ -980,6 +1156,11 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
     }
    }
   },
@@ -1017,6 +1198,11 @@
     "olimpic_official": {
      "status": "no public number (reports SER 11.3 on 117 Polish pages, a different set)",
      "text": "no public number (reports SER 11.3 on 117 Polish pages, a different set)",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
      "bold": false
     }
    }
