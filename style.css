@@ -56,3 +56,5 @@ table.bench tr.ours td{background:rgba(138,43,29,.08)}
 .reveal .cut{position:absolute;mix-blend-mode:multiply;opacity:.8;filter:sepia(.55) contrast(1.05);-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 98%);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 98%);z-index:0}
 .title-slide h1,.title-slide p{position:relative;z-index:2}
 .reveal .corner{position:absolute;width:170px;right:-10px;bottom:-30px;mix-blend-mode:multiply;opacity:.55;filter:sepia(.55);-webkit-mask-image:radial-gradient(ellipse at center,#000 50%,transparent 98%);mask-image:radial-gradient(ellipse at center,#000 50%,transparent 98%);pointer-events:none}
+.reveal .slides section.title-slide{width:1400px;height:800px;display:flex!important;flex-direction:column;justify-content:center;align-items:center}
+.reveal .title-slide h1{text-shadow:0 0 18px var(--paper),0 0 8px var(--paper)}
