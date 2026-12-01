@@ -124,7 +124,7 @@
      "n": 2472,
      "ours": true,
      "like_for_like": true,
-     "text": "0.0788, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0812 (n=1,396) and confirmation 0.0756 (n=1,076); ours: development result, not audited",
+     "text": "0.0788, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0812 (n=1,396) and confirmation 0.0756 (n=1,076); ours: development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -158,7 +158,7 @@
      "status": "number",
      "value": 0.7822,
      "n": 170,
-     "text": "0.7822, n=170 pages, one part only (170 pages); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "text": "0.7822, n=170 pages, one part only (170 pages); pooled + triplet repair, avgB, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": false,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -168,7 +168,7 @@
      "status": "number",
      "value": 0.7227,
      "n": 507,
-     "text": "0.7227, n=507 pages, page-weighted mean of 0.7378 (n=198) and 0.7130 (n=309); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "text": "0.7227, n=507 pages, page-weighted mean of 0.7378 (n=198) and 0.7130 (n=309); pooled + triplet repair, avgB, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -178,7 +178,7 @@
      "status": "number",
      "value": 0.3344,
      "n": 112,
-     "text": "0.3344, n=112 pages, one part only (112 pages); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "text": "0.3344, n=112 pages, one part only (112 pages); pooled + triplet repair, avgB, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -188,7 +188,355 @@
      "status": "number",
      "value": 0.8787,
      "n": 172,
-     "text": "0.8787, n=172 pages, one part only (172 pages); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "text": "0.8787, n=172 pages, one part only (172 pages); pooled + triplet repair, avgB, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
+    }
+   }
+  },
+  {
+   "system": "cs2omr, pooled + repair, newer averages (avgC)",
+   "key": "ours_pool_avgc",
+   "params_m": "94",
+   "note": "avgC = averaged weights 256k to 416k per start; pooled beam 16 + triplet repair + voice reset",
+   "cells": {
+    "olimpic_scanned": {
+     "status": "number",
+     "value": 0.0799,
+     "values": [
+      0.0799
+     ],
+     "n": 1396,
+     "unit": "lines",
+     "text": "0.0799 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgC.rep"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool_avgc"
+    },
+    "smb_dev2": {
+     "status": "number",
+     "value": 0.0719,
+     "values": [
+      0.0719
+     ],
+     "n": 909,
+     "unit": "systems",
+     "text": "0.0719 (3 beam-16 decodes per line, pooled), n=909 systems; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgC.rep"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool_avgc",
+     "bold": true
+    },
+    "drawn": {
+     "status": "number",
+     "value": 0.0586,
+     "values": [
+      0.0586
+     ],
+     "n": 1392,
+     "unit": "lines",
+     "text": "0.0586 (3 beam-16 decodes per line, pooled), n=1,392 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgC.rep"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool_avgc",
+     "bold": true
+    },
+    "lieder_pages": {
+     "status": "number",
+     "value": 0.0831,
+     "text": "0.0831 (24 of 64 pages, 1 run; pooled + repair, avgC; development result, not audited)",
+     "source": "docs/reviews/unsealed_1201.md",
+     "ours": true,
+     "like_for_like": false,
+     "bold": false
+    },
+    "imslp_piano": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "olimpic_official": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus": {
+     "status": "not run",
+     "text": "not run"
+    },
+    "smb_pages": {
+     "status": "pending",
+     "text": "pending",
+     "bold": false
+    },
+    "confirm": {
+     "status": "number",
+     "value": 0.0715,
+     "n": 1076,
+     "text": "0.0715, n=1,076 lines, 1 run, ci95 0.055 to 0.089; ours, one look at the confirm split",
+     "source": "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgC.rep/olimpic-scanned.confirm.json",
+     "like_for_like": true,
+     "ours": true
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.0762,
+     "n": 2472,
+     "ours": true,
+     "like_for_like": true,
+     "text": "0.0762, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0799 (n=1,396) and confirmation 0.0715 (n=1,076); ours: development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.0799,
+       "values": [
+        0.0799
+       ],
+       "n": 1396,
+       "unit": "lines",
+       "text": "0.0799 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited",
+       "source": [
+        "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgC.rep"
+       ],
+       "ours": true,
+       "like_for_like": true,
+       "label": "ours_pool_avgc"
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.0715,
+       "n": 1076,
+       "text": "0.0715, n=1,076 lines, 1 run, ci95 0.055 to 0.089; ours, one look at the confirm split",
+       "source": "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgC.rep/olimpic-scanned.confirm.json",
+       "like_for_like": true,
+       "ours": true
+      }
+     },
+     "bold": true
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.8048,
+     "n": 252,
+     "text": "0.8048, n=252 pages, page-weighted mean of 0.8489 (n=82) and 0.7835 (n=170); pooled + repair avgC, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.7316,
+     "n": 507,
+     "text": "0.7316, n=507 pages, page-weighted mean of 0.7460 (n=198) and 0.7224 (n=309); pooled + repair avgC, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.3321,
+     "n": 112,
+     "text": "0.3321, n=112 pages, one part only (112 pages); pooled + repair avgC, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.8789,
+     "n": 172,
+     "text": "0.8789, n=172 pages, one part only (172 pages); pooled + repair avgC, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
+    }
+   }
+  },
+  {
+   "system": "cs2omr, six-pool avgB+avgC + repair",
+   "key": "ours_six",
+   "params_m": "94",
+   "note": "six decodes' candidates pooled (avgB and avgC) + triplet repair",
+   "cells": {
+    "olimpic_scanned": {
+     "status": "number",
+     "value": 0.0805,
+     "values": [
+      0.0805
+     ],
+     "n": 1396,
+     "unit": "lines",
+     "text": "0.0805 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.climb.poolbar6.avgBC.rep"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_six"
+    },
+    "smb_dev2": {
+     "status": "number",
+     "value": 0.0712,
+     "values": [
+      0.0712
+     ],
+     "n": 909,
+     "unit": "systems",
+     "text": "0.0712 (3 beam-16 decodes per line, pooled), n=909 systems; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.climb.poolbar6.avgBC.rep"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_six",
+     "bold": true
+    },
+    "drawn": {
+     "status": "number",
+     "value": 0.0582,
+     "values": [
+      0.0582
+     ],
+     "n": 1392,
+     "unit": "lines",
+     "text": "0.0582 (3 beam-16 decodes per line, pooled), n=1,392 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.climb.poolbar6.avgBC.rep"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_six",
+     "bold": true
+    },
+    "lieder_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "imslp_piano": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "olimpic_official": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus": {
+     "status": "not run",
+     "text": "not run"
+    },
+    "smb_pages": {
+     "status": "pending",
+     "text": "pending",
+     "bold": false
+    },
+    "confirm": {
+     "status": "number",
+     "value": 0.0721,
+     "n": 1076,
+     "text": "0.0721, n=1,076 lines, 1 run, ci95 0.055 to 0.090; ours, one look at the confirm split",
+     "source": "data/eval/results/hero1.mix50.tts.climb.poolbar6.avgBC.rep/olimpic-scanned.confirm.json",
+     "like_for_like": true,
+     "ours": true
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.0768,
+     "n": 2472,
+     "ours": true,
+     "like_for_like": true,
+     "text": "0.0768, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0805 (n=1,396) and confirmation 0.0721 (n=1,076); ours: development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.0805,
+       "values": [
+        0.0805
+       ],
+       "n": 1396,
+       "unit": "lines",
+       "text": "0.0805 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited",
+       "source": [
+        "data/eval/results/hero1.mix50.tts.climb.poolbar6.avgBC.rep"
+       ],
+       "ours": true,
+       "like_for_like": true,
+       "label": "ours_six"
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.0721,
+       "n": 1076,
+       "text": "0.0721, n=1,076 lines, 1 run, ci95 0.055 to 0.090; ours, one look at the confirm split",
+       "source": "data/eval/results/hero1.mix50.tts.climb.poolbar6.avgBC.rep/olimpic-scanned.confirm.json",
+       "like_for_like": true,
+       "ours": true
+      }
+     },
+     "bold": true
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.8022,
+     "n": 252,
+     "text": "0.8022, n=252 pages, page-weighted mean of 0.8465 (n=82) and 0.7809 (n=170); six-pool avgB+avgC + repair, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.7265,
+     "n": 507,
+     "text": "0.7265, n=507 pages, page-weighted mean of 0.7425 (n=198) and 0.7162 (n=309); six-pool avgB+avgC + repair, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.3247,
+     "n": 112,
+     "text": "0.3247, n=112 pages, one part only (112 pages); six-pool avgB+avgC + repair, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.8789,
+     "n": 172,
+     "text": "0.8789, n=172 pages, one part only (172 pages); six-pool avgB+avgC + repair, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -335,7 +683,7 @@
      "n": 2472,
      "ours": true,
      "like_for_like": true,
-     "text": "0.0920, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0955 (n=1,396) and confirmation 0.0875 (n=1,076); ours: development result, not audited",
+     "text": "0.0920, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0955 (n=1,396) and confirmation 0.0875 (n=1,076); ours: development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -378,7 +726,7 @@
      "status": "number",
      "value": 0.813,
      "n": 252,
-     "text": "0.8130, n=252 pages, page-weighted mean of 0.8546 (n=82) and 0.7929 (n=170); full stack, mean of 3 starts; development result, not audited",
+     "text": "0.8130, n=252 pages, page-weighted mean of 0.8546 (n=82) and 0.7929 (n=170); full stack, mean of 3 starts; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -388,7 +736,7 @@
      "status": "number",
      "value": 0.743,
      "n": 507,
-     "text": "0.7430, n=507 pages, page-weighted mean of 0.7574 (n=198) and 0.7338 (n=309); full stack, mean of 3 starts; development result, not audited",
+     "text": "0.7430, n=507 pages, page-weighted mean of 0.7574 (n=198) and 0.7338 (n=309); full stack, mean of 3 starts; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -398,7 +746,7 @@
      "status": "number",
      "value": 0.3696,
      "n": 112,
-     "text": "0.3696, n=112 pages, one part only (112 pages); full stack, mean of 3 starts; development result, not audited",
+     "text": "0.3696, n=112 pages, one part only (112 pages); full stack, mean of 3 starts; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -408,7 +756,7 @@
      "status": "number",
      "value": 0.8861,
      "n": 172,
-     "text": "0.8861, n=172 pages, one part only (172 pages); full stack, mean of 3 starts; development result, not audited",
+     "text": "0.8861, n=172 pages, one part only (172 pages); full stack, mean of 3 starts; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -529,7 +877,7 @@
      "n": 1396,
      "ours": true,
      "like_for_like": false,
-     "text": "tuning part only: 0.0839 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited; confirmation part not run",
+     "text": "tuning part only: 0.0839 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited; confirmation part not run; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -554,7 +902,7 @@
      "status": "number",
      "value": 0.8502,
      "n": 82,
-     "text": "0.8502, n=82 pages, one part only (82 pages); dev part only, test part not run; development result, not audited",
+     "text": "0.8502, n=82 pages, one part only (82 pages); dev part only, test part not run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": false,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -701,7 +1049,7 @@
      "n": 2472,
      "ours": true,
      "like_for_like": true,
-     "text": "0.0863, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0897 (n=1,396) and confirmation 0.0819 (n=1,076); ours: development result, not audited",
+     "text": "0.0863, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0897 (n=1,396) and confirmation 0.0819 (n=1,076); ours: development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -735,7 +1083,7 @@
      "status": "number",
      "value": 0.8103,
      "n": 252,
-     "text": "0.8103, n=252 pages, page-weighted mean of 0.8506 (n=82) and 0.7909 (n=170); consensus of 3 starts, 1 run; development result, not audited",
+     "text": "0.8103, n=252 pages, page-weighted mean of 0.8506 (n=82) and 0.7909 (n=170); consensus of 3 starts, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -745,7 +1093,7 @@
      "status": "number",
      "value": 0.736,
      "n": 507,
-     "text": "0.7360, n=507 pages, page-weighted mean of 0.7493 (n=198) and 0.7274 (n=309); consensus of 3 starts, 1 run; development result, not audited",
+     "text": "0.7360, n=507 pages, page-weighted mean of 0.7493 (n=198) and 0.7274 (n=309); consensus of 3 starts, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -755,7 +1103,7 @@
      "status": "number",
      "value": 0.3682,
      "n": 112,
-     "text": "0.3682, n=112 pages, one part only (112 pages); consensus of 3 starts, 1 run; development result, not audited",
+     "text": "0.3682, n=112 pages, one part only (112 pages); consensus of 3 starts, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -765,7 +1113,7 @@
      "status": "number",
      "value": 0.8772,
      "n": 172,
-     "text": "0.8772, n=172 pages, one part only (172 pages); consensus of 3 starts, 1 run; development result, not audited",
+     "text": "0.8772, n=172 pages, one part only (172 pages); consensus of 3 starts, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -899,7 +1247,7 @@
      "n": 2472,
      "ours": true,
      "like_for_like": true,
-     "text": "0.1450, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.1525 (n=1,396) and confirmation 0.1352 (n=1,076); ours: development result, not audited; single-weight tuning part is a 3-start mean, confirmation part is start 0 only",
+     "text": "0.1450, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.1525 (n=1,396) and confirmation 0.1352 (n=1,076); ours: development result, not audited; single-weight tuning part is a 3-start mean, confirmation part is start 0 only; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -937,7 +1285,7 @@
      "status": "number",
      "value": 0.8106,
      "n": 170,
-     "text": "0.8106, n=170 pages, one part only (170 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "text": "0.8106, n=170 pages, one part only (170 pages); single 96k greedy, start 0, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": false,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -947,7 +1295,7 @@
      "status": "number",
      "value": 0.7761,
      "n": 309,
-     "text": "0.7761, n=309 pages, one part only (309 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "text": "0.7761, n=309 pages, one part only (309 pages); single 96k greedy, start 0, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": false,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -957,7 +1305,7 @@
      "status": "number",
      "value": 0.4555,
      "n": 112,
-     "text": "0.4555, n=112 pages, one part only (112 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "text": "0.4555, n=112 pages, one part only (112 pages); single 96k greedy, start 0, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -967,7 +1315,7 @@
      "status": "number",
      "value": 0.8913,
      "n": 172,
-     "text": "0.8913, n=172 pages, one part only (172 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "text": "0.8913, n=172 pages, one part only (172 pages); single 96k greedy, start 0, 1 run; development result, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": true,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1090,7 +1438,7 @@
      "n": 2472,
      "ours": false,
      "like_for_like": true,
-     "text": "0.2030, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2016 (n=1,396) and confirmation 0.2049 (n=1,076); our run, not audited",
+     "text": "0.2030, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2016 (n=1,396) and confirmation 0.2049 (n=1,076); our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -1121,7 +1469,7 @@
      "status": "number",
      "value": 0.2177,
      "n": 252,
-     "text": "0.2177, n=252 pages, page-weighted mean of 0.2038 (n=82) and 0.2244 (n=170); our run, 1 run; our run, not audited",
+     "text": "0.2177, n=252 pages, page-weighted mean of 0.2038 (n=82) and 0.2244 (n=170); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1131,7 +1479,7 @@
      "status": "number",
      "value": 0.8308,
      "n": 507,
-     "text": "0.8308, n=507 pages, page-weighted mean of 0.8229 (n=198) and 0.8358 (n=309); our run, 1 run; our run, not audited",
+     "text": "0.8308, n=507 pages, page-weighted mean of 0.8229 (n=198) and 0.8358 (n=309); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1141,7 +1489,7 @@
      "status": "number",
      "value": 0.5028,
      "n": 112,
-     "text": "0.5028, n=112 pages, one part only (112 pages); our run, 1 run; our run, not audited",
+     "text": "0.5028, n=112 pages, one part only (112 pages); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1151,7 +1499,7 @@
      "status": "number",
      "value": 0.5625,
      "n": 172,
-     "text": "0.5625, n=172 pages, one part only (172 pages); our run, 1 run; our run, not audited",
+     "text": "0.5625, n=172 pages, one part only (172 pages); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1271,7 +1619,7 @@
      "n": 2472,
      "ours": false,
      "like_for_like": true,
-     "text": "0.2871, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2841 (n=1,396) and confirmation 0.2911 (n=1,076); our run, not audited",
+     "text": "0.2871, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2841 (n=1,396) and confirmation 0.2911 (n=1,076); our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -1302,7 +1650,7 @@
      "status": "number",
      "value": 0.091,
      "n": 252,
-     "text": "0.0910, n=252 pages, page-weighted mean of 0.1001 (n=82) and 0.0866 (n=170); our run, 1 run; our run, not audited",
+     "text": "0.0910, n=252 pages, page-weighted mean of 0.1001 (n=82) and 0.0866 (n=170); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1312,7 +1660,7 @@
      "status": "number",
      "value": 0.8655,
      "n": 507,
-     "text": "0.8655, n=507 pages, page-weighted mean of 0.8617 (n=198) and 0.8679 (n=309); our run, 1 run; our run, not audited",
+     "text": "0.8655, n=507 pages, page-weighted mean of 0.8617 (n=198) and 0.8679 (n=309); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1322,7 +1670,7 @@
      "status": "number",
      "value": 0.5599,
      "n": 112,
-     "text": "0.5599, n=112 pages, one part only (112 pages); our run, 1 run; our run, not audited",
+     "text": "0.5599, n=112 pages, one part only (112 pages); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1332,7 +1680,7 @@
      "status": "number",
      "value": 0.5129,
      "n": 172,
-     "text": "0.5129, n=172 pages, one part only (172 pages); our run, 1 run; our run, not audited",
+     "text": "0.5129, n=172 pages, one part only (172 pages); our run, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1438,7 +1786,7 @@
      "n": 1396,
      "ours": false,
      "like_for_like": false,
-     "text": "tuning part only: 0.3116, n=1,396 lines, 1 run, ci95 0.267 to 0.354; our run, not audited; confirmation part not run",
+     "text": "tuning part only: 0.3116, n=1,396 lines, 1 run, ci95 0.267 to 0.354; our run, not audited; confirmation part not run; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -1585,7 +1933,7 @@
      "n": 2472,
      "ours": false,
      "like_for_like": false,
-     "text": "0.2511, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2494 (n=1,396) and confirmation 0.2534 (n=1,076); our run, not audited; a part uses another scorer fingerprint",
+     "text": "0.2511, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2494 (n=1,396) and confirmation 0.2534 (n=1,076); our run, not audited; a part uses another scorer fingerprint; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -1616,7 +1964,7 @@
      "status": "number",
      "value": 0.9443,
      "n": 252,
-     "text": "0.9443, n=252 pages, page-weighted mean of 0.9427 (n=82) and 0.9450 (n=170); our run through the homr cutter, 1 run; our run, not audited",
+     "text": "0.9443, n=252 pages, page-weighted mean of 0.9427 (n=82) and 0.9450 (n=170); our run through the homr cutter, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1626,7 +1974,7 @@
      "status": "number",
      "value": 0.976,
      "n": 507,
-     "text": "0.9760, n=507 pages, page-weighted mean of 0.9757 (n=198) and 0.9762 (n=309); our run through the homr cutter, 1 run; our run, not audited",
+     "text": "0.9760, n=507 pages, page-weighted mean of 0.9757 (n=198) and 0.9762 (n=309); our run through the homr cutter, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1636,7 +1984,7 @@
      "status": "number",
      "value": 0.7341,
      "n": 112,
-     "text": "0.7341, n=112 pages, one part only (112 pages); our run through the homr cutter, 1 run; our run, not audited",
+     "text": "0.7341, n=112 pages, one part only (112 pages); our run through the homr cutter, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1646,7 +1994,7 @@
      "status": "number",
      "value": 0.9595,
      "n": 172,
-     "text": "0.9595, n=172 pages, one part only (172 pages); our run through the homr cutter, 1 run; our run, not audited",
+     "text": "0.9595, n=172 pages, one part only (172 pages); our run through the homr cutter, 1 run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": true,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -1926,7 +2274,7 @@
      "n": 1396,
      "ours": false,
      "like_for_like": false,
-     "text": "tuning part only: 0.4991, n=1,396 lines, 1 run, ci95 0.442 to 0.551; our run on single lines, not audited; confirmation part not run",
+     "text": "tuning part only: 0.4991, n=1,396 lines, 1 run, ci95 0.442 to 0.551; our run on single lines, not audited; confirmation part not run; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -1949,7 +2297,7 @@
      "status": "number",
      "value": 0.7569,
      "n": 82,
-     "text": "0.7569, n=82 pages, one part only (82 pages); dev part only, test part not run; our run, not audited",
+     "text": "0.7569, n=82 pages, one part only (82 pages); dev part only, test part not run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": false,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
@@ -2076,7 +2424,7 @@
      "n": 1396,
      "ours": false,
      "like_for_like": false,
-     "text": "tuning part only: 0.7315, n=1,396 lines, 1 run, ci95 0.703 to 0.759; our run, 307 crashes counted 1.0; confirmation part not run",
+     "text": "tuning part only: 0.7315, n=1,396 lines, 1 run, ci95 0.703 to 0.759; our run, 307 crashes counted 1.0; confirmation part not run; sealed-derived part, audit pending (Manager 05:53Z)",
      "parts": {
       "tuning": {
        "status": "number",
@@ -2099,7 +2447,7 @@
      "status": "number",
      "value": 0.7794,
      "n": 82,
-     "text": "0.7794, n=82 pages, one part only (82 pages); dev part only, test part not run; our run, not audited",
+     "text": "0.7794, n=82 pages, one part only (82 pages); dev part only, test part not run; our run, not audited; sealed-derived part, audit pending (Manager 05:53Z)",
      "ours": false,
      "like_for_like": false,
      "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
