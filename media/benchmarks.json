@@ -1,8 +1,7 @@
 {
  "date": "2026-12-01",
  "columns": {
-  "olimpic_scanned": "OLiMPiC scanned tuning, 1,396 lines (OMR-NED, our scorer)",
-  "confirm": "OLiMPiC scanned CONFIRM, 1,076 held-out lines (OMR-NED, our scorer)",
+  "olimpic_all": "OLiMPiC scanned, tuning + confirmation, 2,472 lines (OMR-NED, our scorer)",
   "smb_dev2": "SMB dev2, 909 systems (OMR-NED, our scorer)",
   "drawn": "OLiMPiC drawn twins, 1,392 lines (OMR-NED, our scorer)",
   "lieder_pages": "Lieder camera, all 64 pages (OMR-NED, page level)",
@@ -33,8 +32,7 @@
      ],
      "ours": true,
      "like_for_like": true,
-     "label": "ours_pool_repair",
-     "bold": true
+     "label": "ours_pool_repair"
     },
     "smb_dev2": {
      "status": "number",
@@ -80,8 +78,10 @@
      "bold": false
     },
     "imslp_piano": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "text": "0.1240, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff; entry cs2omr-dev-checkpoint-test-time-scaling-triplet-scorer (triplet-scorer variant of the pooled rule)",
+     "value": 0.124,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -114,7 +114,42 @@
      "text": "0.0756, n=1,076 lines, 1 run, ci95 0.058 to 0.095; ours, pooled beam-16 + bar-sum filter + triplet repair + medoid + voice reset; one look at the confirm split, not audited",
      "source": "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgB.rep/olimpic-scanned.confirm.json",
      "like_for_like": true,
+     "ours": true
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.0788,
+     "n": 2472,
      "ours": true,
+     "like_for_like": true,
+     "text": "0.0788, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0812 (n=1,396) and confirmation 0.0756 (n=1,076); ours: development result, not audited",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.0812,
+       "values": [
+        0.0812
+       ],
+       "n": 1396,
+       "unit": "lines",
+       "text": "0.0812 (3 beam-16 decodes per line, pooled, triplet repair), n=1,396 lines; development result, not audited",
+       "source": [
+        "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.triplet"
+       ],
+       "ours": true,
+       "like_for_like": true,
+       "label": "ours_pool_repair"
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.0756,
+       "n": 1076,
+       "text": "0.0756, n=1,076 lines, 1 run, ci95 0.058 to 0.095; ours, pooled beam-16 + bar-sum filter + triplet repair + medoid + voice reset; one look at the confirm split, not audited",
+       "source": "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgB.rep/olimpic-scanned.confirm.json",
+       "like_for_like": true,
+       "ours": true
+      }
+     },
      "bold": true
     },
     "ser_dev": {
@@ -148,8 +183,7 @@
      ],
      "ours": true,
      "like_for_like": true,
-     "label": "ours_full",
-     "bold": true
+     "label": "ours_full"
     },
     "smb_dev2": {
      "status": "number",
@@ -210,10 +244,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.1469,
-     "text": "0.1469 (cs2omr-dev-checkpoint, single start full stack; leaderboard, hidden truth, musicdiff, 32 pages, 1 submission, our submission)",
+     "text": "0.1469, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff; entry cs2omr-dev-checkpoint",
      "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
      "ours": true,
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -251,7 +286,51 @@
      "ours": true,
      "like_for_like": true,
      "text": "0.0875 mean of 3 starts (0.0865 / 0.0877 / 0.0882), n=1,076 lines; one look at the confirm split, not audited",
-     "source": "data/eval/results/hero1.mix50.s{0,1,2}.avgB.beam8rerank.vreset/olimpic-scanned.confirm.json",
+     "source": "data/eval/results/hero1.mix50.s{0,1,2}.avgB.beam8rerank.vreset/olimpic-scanned.confirm.json"
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.092,
+     "n": 2472,
+     "ours": true,
+     "like_for_like": true,
+     "text": "0.0920, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0955 (n=1,396) and confirmation 0.0875 (n=1,076); ours: development result, not audited",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.0955,
+       "values": [
+        0.0948,
+        0.0937,
+        0.0982
+       ],
+       "n": 1396,
+       "unit": "lines",
+       "text": "0.0955 mean of 3 starts (0.0948 / 0.0937 / 0.0982), n=1,396 lines",
+       "source": [
+        "data/eval/results/hero1.mix50.s0.avgB.beam8rerank.vreset",
+        "data/eval/results/hero1.mix50.s1.avgB.beam8rerank.vreset",
+        "data/eval/results/hero1.mix50.s2.avgB.beam8rerank.vreset"
+       ],
+       "ours": true,
+       "like_for_like": true,
+       "label": "ours_full"
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.0875,
+       "values": [
+        0.0865,
+        0.0877,
+        0.0882
+       ],
+       "n": 1076,
+       "ours": true,
+       "like_for_like": true,
+       "text": "0.0875 mean of 3 starts (0.0865 / 0.0877 / 0.0882), n=1,076 lines; one look at the confirm split, not audited",
+       "source": "data/eval/results/hero1.mix50.s{0,1,2}.avgB.beam8rerank.vreset/olimpic-scanned.confirm.json"
+      }
+     },
      "bold": true
     },
     "ser_dev": {
@@ -281,8 +360,7 @@
      ],
      "ours": true,
      "like_for_like": true,
-     "label": "ours_pool",
-     "bold": true
+     "label": "ours_pool"
     },
     "smb_dev2": {
      "status": "number",
@@ -331,10 +409,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.1245,
-     "text": "0.1245 (cs2omr-dev-checkpoint-test-time-scaling, pooled rule; leaderboard, hidden truth, musicdiff, 32 pages, 1 submission, our submission)",
+     "text": "0.1245, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff; entry cs2omr-dev-checkpoint-test-time-scaling",
      "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
      "ours": true,
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -362,7 +441,33 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.0839,
+     "n": 1396,
+     "ours": true,
+     "like_for_like": false,
+     "text": "tuning part only: 0.0839 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited; confirmation part not run",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.0839,
+       "values": [
+        0.0839
+       ],
+       "n": 1396,
+       "unit": "lines",
+       "text": "0.0839 (3 beam-16 decodes per line, pooled), n=1,396 lines; development result, not audited",
+       "source": [
+        "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16"
+       ],
+       "ours": true,
+       "like_for_like": true,
+       "label": "ours_pool"
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -395,8 +500,7 @@
      ],
      "ours": true,
      "like_for_like": true,
-     "label": "ours_consensus",
-     "bold": true
+     "label": "ours_consensus"
     },
     "smb_dev2": {
      "status": "number",
@@ -448,10 +552,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.1272,
-     "text": "0.1272 (cs2omr-dev-checkpoint-consensus; leaderboard, hidden truth, musicdiff, 32 pages, 1 submission, our submission)",
+     "text": "0.1272, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff; entry cs2omr-dev-checkpoint-consensus",
      "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
      "ours": true,
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -484,7 +589,42 @@
      "ours": true,
      "like_for_like": true,
      "text": "0.0819, n=1,076 lines, 1 run, ci95 0.063 to 0.103; one look at the confirm split, not audited",
-     "source": "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset/olimpic-scanned.confirm.rescore-20261201T185438Z-e75d65.json (the plain confirm.json holds a spent 1.0 from an incomplete first build)",
+     "source": "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset/olimpic-scanned.confirm.rescore-20261201T185438Z-e75d65.json (the plain confirm.json holds a spent 1.0 from an incomplete first build)"
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.0863,
+     "n": 2472,
+     "ours": true,
+     "like_for_like": true,
+     "text": "0.0863, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.0897 (n=1,396) and confirmation 0.0819 (n=1,076); ours: development result, not audited",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.0897,
+       "values": [
+        0.0897
+       ],
+       "n": 1396,
+       "unit": "lines",
+       "text": "0.0897 (vote of 3 starts, 3 decodes per line), n=1,396 lines; development result, not audited",
+       "source": [
+        "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset"
+       ],
+       "ours": true,
+       "like_for_like": true,
+       "label": "ours_consensus"
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.0819,
+       "n": 1076,
+       "ours": true,
+       "like_for_like": true,
+       "text": "0.0819, n=1,076 lines, 1 run, ci95 0.063 to 0.103; one look at the confirm split, not audited",
+       "source": "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset/olimpic-scanned.confirm.rescore-20261201T185438Z-e75d65.json (the plain confirm.json holds a spent 1.0 from an incomplete first build)"
+      }
+     },
      "bold": true
     },
     "ser_dev": {
@@ -521,8 +661,7 @@
      ],
      "ours": true,
      "like_for_like": true,
-     "label": "ours_single",
-     "bold": false
+     "label": "ours_single"
     },
     "smb_dev2": {
      "status": "number",
@@ -609,7 +748,46 @@
      "text": "0.1352, n=1,076 lines, 1 run, ci95 0.105 to 0.168; ours, step 96k greedy, start 0 only (other starts not on artemis yet); one look at the confirm split, not audited",
      "source": "data/eval/results/hero1.mix50.s0.step96000/olimpic-scanned.confirm.json",
      "like_for_like": true,
+     "ours": true
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.145,
+     "n": 2472,
      "ours": true,
+     "like_for_like": true,
+     "text": "0.1450, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.1525 (n=1,396) and confirmation 0.1352 (n=1,076); ours: development result, not audited; single-weight tuning part is a 3-start mean, confirmation part is start 0 only",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.1525,
+       "values": [
+        0.1566,
+        0.139,
+        0.1618
+       ],
+       "n": 1396,
+       "unit": "lines",
+       "text": "0.1525 mean of 3 starts (0.1566 / 0.1390 / 0.1618), n=1,396 lines",
+       "source": [
+        "data/eval/results/hero1.mix50.s0.step96000",
+        "data/eval/results/hero1.mix50.s1.step96000",
+        "data/eval/results/hero1.mix50.s2.step96000"
+       ],
+       "ours": true,
+       "like_for_like": true,
+       "label": "ours_single"
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.1352,
+       "n": 1076,
+       "text": "0.1352, n=1,076 lines, 1 run, ci95 0.105 to 0.168; ours, step 96k greedy, start 0 only (other starts not on artemis yet); one look at the confirm split, not audited",
+       "source": "data/eval/results/hero1.mix50.s0.step96000/olimpic-scanned.confirm.json",
+       "like_for_like": true,
+       "ours": true
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -637,8 +815,7 @@
      "harness": "47ede4e5",
      "text": "0.2016, n=1,396 lines, 1 run, ci95 0.182 to 0.221; our run, not audited",
      "source": "data/eval/results/homr-0.7.1/olimpic-scanned.tuning.json",
-     "like_for_like": true,
-     "bold": false
+     "like_for_like": true
     },
     "smb_dev2": {
      "status": "number",
@@ -688,10 +865,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.905,
-     "text": "0.9050, 32 pages, 1 run (submitted by vanshc; probably a setup failure, our lines give 0.2016)",
+     "text": "0.9050, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff",
      "source": "https://huggingface.co/datasets/guang-yang/IMSLP-Piano-Scores-leaderboard-results (results.csv, read 2026-12-01)",
      "metric": "OMR-NED",
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -722,7 +900,39 @@
      "n": 1076,
      "text": "0.2049, n=1,076 lines, 1 run, ci95 0.179 to 0.232; our run, not audited",
      "source": "data/eval/results/homr-0.7.1/olimpic-scanned.confirm.json",
+     "like_for_like": true
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.203,
+     "n": 2472,
+     "ours": false,
      "like_for_like": true,
+     "text": "0.2030, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2016 (n=1,396) and confirmation 0.2049 (n=1,076); our run, not audited",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.2016,
+       "n": 1396,
+       "unit": "lines",
+       "ci95": [
+        0.18211936744618792,
+        0.22106855620781504
+       ],
+       "harness": "47ede4e5",
+       "text": "0.2016, n=1,396 lines, 1 run, ci95 0.182 to 0.221; our run, not audited",
+       "source": "data/eval/results/homr-0.7.1/olimpic-scanned.tuning.json",
+       "like_for_like": true
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.2049,
+       "n": 1076,
+       "text": "0.2049, n=1,076 lines, 1 run, ci95 0.179 to 0.232; our run, not audited",
+       "source": "data/eval/results/homr-0.7.1/olimpic-scanned.confirm.json",
+       "like_for_like": true
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -753,8 +963,7 @@
      "harness": "47ede4e5",
      "text": "0.2841, n=1,396 lines, 1 run, ci95 0.241 to 0.325; our run, not audited",
      "source": "data/eval/results/copista-28m-1.3.4/olimpic-scanned.tuning.json",
-     "like_for_like": true,
-     "bold": false
+     "like_for_like": true
     },
     "smb_dev2": {
      "status": "number",
@@ -798,10 +1007,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.1643,
-     "text": "0.1643, 32 pages, 1 run (hidude562, copista-28m-1.3.4)",
+     "text": "0.1643, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff",
      "source": "https://huggingface.co/datasets/guang-yang/IMSLP-Piano-Scores-leaderboard-results (results.csv, read 2026-12-01)",
      "metric": "OMR-NED",
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -832,7 +1042,39 @@
      "n": 1076,
      "text": "0.2911, n=1,076 lines, 1 run, ci95 0.240 to 0.352; our run, not audited",
      "source": "data/eval/results/copista-28m-1.3.4/olimpic-scanned.confirm.json",
+     "like_for_like": true
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.2871,
+     "n": 2472,
+     "ours": false,
      "like_for_like": true,
+     "text": "0.2871, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2841 (n=1,396) and confirmation 0.2911 (n=1,076); our run, not audited",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.2841,
+       "n": 1396,
+       "unit": "lines",
+       "ci95": [
+        0.24118988749571943,
+        0.3251232957457342
+       ],
+       "harness": "47ede4e5",
+       "text": "0.2841, n=1,396 lines, 1 run, ci95 0.241 to 0.325; our run, not audited",
+       "source": "data/eval/results/copista-28m-1.3.4/olimpic-scanned.tuning.json",
+       "like_for_like": true
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.2911,
+       "n": 1076,
+       "text": "0.2911, n=1,076 lines, 1 run, ci95 0.240 to 0.352; our run, not audited",
+       "source": "data/eval/results/copista-28m-1.3.4/olimpic-scanned.confirm.json",
+       "like_for_like": true
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -860,8 +1102,7 @@
      "harness": "47ede4e5",
      "text": "0.3116, n=1,396 lines, 1 run, ci95 0.267 to 0.354; our run, not audited",
      "source": "data/eval/results/copista-2m-1.3.4/olimpic-scanned.tuning.json",
-     "like_for_like": true,
-     "bold": false
+     "like_for_like": true
     },
     "smb_dev2": {
      "status": "number",
@@ -905,10 +1146,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.22,
-     "text": "0.2200, 32 pages, 1 run (hidude562, copista-2m-1.3.4)",
+     "text": "0.2200, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff",
      "source": "https://huggingface.co/datasets/guang-yang/IMSLP-Piano-Scores-leaderboard-results (results.csv, read 2026-12-01)",
      "metric": "OMR-NED",
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -928,7 +1170,31 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.3116,
+     "n": 1396,
+     "ours": false,
+     "like_for_like": false,
+     "text": "tuning part only: 0.3116, n=1,396 lines, 1 run, ci95 0.267 to 0.354; our run, not audited; confirmation part not run",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.3116,
+       "n": 1396,
+       "unit": "lines",
+       "ci95": [
+        0.2668953551908058,
+        0.3543176994220333
+       ],
+       "harness": "47ede4e5",
+       "text": "0.3116, n=1,396 lines, 1 run, ci95 0.267 to 0.354; our run, not audited",
+       "source": "data/eval/results/copista-2m-1.3.4/olimpic-scanned.tuning.json",
+       "like_for_like": true
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -956,8 +1222,7 @@
      "harness": "47ede4e5",
      "text": "0.2494, n=1,396 lines, 1 run, ci95 0.205 to 0.292; our run, not audited (0.2503 strict, older scorer 6150e6e2)",
      "source": "data/eval/results/zeus-olimpic-1.0.lenient/olimpic-scanned.tuning.json",
-     "like_for_like": true,
-     "bold": false
+     "like_for_like": true
     },
     "smb_dev2": {
      "status": "number",
@@ -1033,7 +1298,39 @@
      "n": 1076,
      "text": "0.2534, n=1,076 lines, 1 run, ci95 0.214 to 0.293; our run, not audited (scorer 6150e6e2)",
      "source": "data/eval/results/zeus-olimpic-1.0/olimpic-scanned.confirm.json",
+     "like_for_like": false
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.2511,
+     "n": 2472,
+     "ours": false,
      "like_for_like": false,
+     "text": "0.2511, line-weighted mean of the two parts (not one run over all 2,472): tuning 0.2494 (n=1,396) and confirmation 0.2534 (n=1,076); our run, not audited; a part uses another scorer fingerprint",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.2494,
+       "n": 1396,
+       "unit": "lines",
+       "ci95": [
+        0.20464220956112988,
+        0.2924237055796285
+       ],
+       "harness": "47ede4e5",
+       "text": "0.2494, n=1,396 lines, 1 run, ci95 0.205 to 0.292; our run, not audited (0.2503 strict, older scorer 6150e6e2)",
+       "source": "data/eval/results/zeus-olimpic-1.0.lenient/olimpic-scanned.tuning.json",
+       "like_for_like": true
+      },
+      "confirm": {
+       "status": "number",
+       "value": 0.2534,
+       "n": 1076,
+       "text": "0.2534, n=1,076 lines, 1 run, ci95 0.214 to 0.293; our run, not audited (scorer 6150e6e2)",
+       "source": "data/eval/results/zeus-olimpic-1.0/olimpic-scanned.confirm.json",
+       "like_for_like": false
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -1094,7 +1391,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "not scored: decode stopped at 1,166 of 1,396 lines (shared GPU too slow for the deadline)",
+     "text": "not scored: decode stopped at 1,166 of 1,396 lines (shared GPU too slow for the deadline)",
      "bold": false
     },
     "ser_dev": {
@@ -1156,7 +1457,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     },
     "ser_dev": {
@@ -1184,8 +1489,7 @@
      "harness": "47ede4e5",
      "text": "0.4991, n=1,396 lines, 1 run, ci95 0.442 to 0.551; our run on single lines, not audited",
      "source": "data/eval/results/transcoda-59M-zeroshot-v1/olimpic-scanned.tuning.json",
-     "like_for_like": true,
-     "bold": false
+     "like_for_like": true
     },
     "smb_dev2": {
      "status": "number",
@@ -1228,10 +1532,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.5008,
-     "text": "0.5008, 32 pages, 1 run (hms-0331, third-party submission)",
+     "text": "0.5008, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff",
      "source": "https://huggingface.co/datasets/guang-yang/IMSLP-Piano-Scores-leaderboard-results (results.csv, read 2026-12-01)",
      "metric": "OMR-NED",
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -1257,7 +1562,31 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.4991,
+     "n": 1396,
+     "ours": false,
+     "like_for_like": false,
+     "text": "tuning part only: 0.4991, n=1,396 lines, 1 run, ci95 0.442 to 0.551; our run on single lines, not audited; confirmation part not run",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.4991,
+       "n": 1396,
+       "unit": "lines",
+       "ci95": [
+        0.442465136489044,
+        0.5508876927920981
+       ],
+       "harness": "47ede4e5",
+       "text": "0.4991, n=1,396 lines, 1 run, ci95 0.442 to 0.551; our run on single lines, not audited",
+       "source": "data/eval/results/transcoda-59M-zeroshot-v1/olimpic-scanned.tuning.json",
+       "like_for_like": true
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -1285,8 +1614,7 @@
      "harness": "47ede4e5",
      "text": "0.7315, n=1,396 lines, 1 run, ci95 0.703 to 0.759; our run, 307 crashes counted 1.0",
      "source": "data/eval/results/audiveris-5.9.0/olimpic-scanned.tuning.json",
-     "like_for_like": true,
-     "bold": false
+     "like_for_like": true
     },
     "smb_dev2": {
      "status": "number",
@@ -1360,7 +1688,31 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "number",
+     "value": 0.7315,
+     "n": 1396,
+     "ours": false,
+     "like_for_like": false,
+     "text": "tuning part only: 0.7315, n=1,396 lines, 1 run, ci95 0.703 to 0.759; our run, 307 crashes counted 1.0; confirmation part not run",
+     "parts": {
+      "tuning": {
+       "status": "number",
+       "value": 0.7315,
+       "n": 1396,
+       "unit": "lines",
+       "ci95": [
+        0.7030983059067312,
+        0.7589081986289241
+       ],
+       "harness": "47ede4e5",
+       "text": "0.7315, n=1,396 lines, 1 run, ci95 0.703 to 0.759; our run, 307 crashes counted 1.0",
+       "source": "data/eval/results/audiveris-5.9.0/olimpic-scanned.tuning.json",
+       "like_for_like": true
+      }
+     },
      "bold": false
     },
     "ser_dev": {
@@ -1403,10 +1755,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.4419,
-     "text": "0.4419, 32 pages, 1 run (leaderboard; paper 0.443)",
+     "text": "0.4419, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff",
      "source": "https://huggingface.co/datasets/guang-yang/IMSLP-Piano-Scores-leaderboard-results (results.csv, read 2026-12-01)",
      "metric": "OMR-NED",
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "olimpic_official": {
@@ -1426,7 +1779,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     },
     "ser_dev": {
@@ -1492,7 +1849,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     },
     "ser_dev": {
@@ -1554,7 +1915,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     },
     "ser_dev": {
@@ -1616,7 +1981,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     },
     "ser_dev": {
@@ -1678,7 +2047,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     },
     "ser_dev": {
@@ -1736,7 +2109,11 @@
     },
     "confirm": {
      "status": "not run",
-     "text": "not run",
+     "text": "not run"
+    },
+    "olimpic_all": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     },
     "ser_dev": {
@@ -1752,12 +2129,7 @@
    "params_m": "no size",
    "note": "undocumented, no weights, no size",
    "cells": {
-    "olimpic_scanned": {
-     "status": "no public number",
-     "text": "no public number",
-     "bold": false
-    },
-    "confirm": {
+    "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
@@ -1790,10 +2162,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.1232,
-     "text": "0.1232, 32 pages, 1 submission (MrCanopus, leaderboard, hidden truth)",
+     "text": "0.1232, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff",
      "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
      "metric": "OMR-NED",
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "ser_dev": {
@@ -1805,6 +2178,10 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "confirm": {
+     "status": "not run",
+     "text": "not run"
     }
    }
   },
@@ -1814,12 +2191,7 @@
    "params_m": "no size",
    "note": "undocumented, no weights, no size",
    "cells": {
-    "olimpic_scanned": {
-     "status": "no public number",
-     "text": "no public number",
-     "bold": false
-    },
-    "confirm": {
+    "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
@@ -1852,10 +2224,11 @@
     "imslp_piano": {
      "status": "number",
      "value": 0.1271,
-     "text": "0.1271, 32 pages, 1 submission (MrCanopus, leaderboard, hidden truth)",
+     "text": "0.1271, 32 pages, 1 submission, leaderboard, hidden truth, musicdiff",
      "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
      "metric": "OMR-NED",
      "like_for_like": false,
+     "refreshed_from_results_csv": true,
      "bold": false
     },
     "ser_dev": {
@@ -1867,6 +2240,10 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "confirm": {
+     "status": "not run",
+     "text": "not run"
     }
    }
   }
