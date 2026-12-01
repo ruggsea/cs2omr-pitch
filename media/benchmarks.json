@@ -259,13 +259,16 @@
     },
     "lieder_pages": {
      "status": "number",
-     "value": 0.0929,
+     "value": 0.1109,
      "ours": true,
-     "like_for_like": false,
-     "n": 24,
-     "text": "0.0929 (24 of 64 pages, 1 run; 64-page number pending)",
-     "source": "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset.pr",
-     "bold": false
+     "like_for_like": true,
+     "n": 64,
+     "text": "0.1109, all 64 pages, 1 run: sum of edit distances over sum of predicted symbols; held-out 40 alone 0.1172, development 24 alone 0.0929; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset.pr",
+      "pooled by worker pagestack"
+     ],
+     "bold": true
     },
     "imslp_piano": {
      "status": "number",
