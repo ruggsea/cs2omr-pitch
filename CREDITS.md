@@ -2,7 +2,7 @@
 
 ## Data
 - OLiMPiC scanned systems: Charles University (UFAL), CC BY-SA 4.0. Cropped and recompressed to JPEG.
-- SMB (Sheet Music Benchmark): PRAIG, CC BY-NC 4.0. Not redistributed in this repository.
+- SMB (Sheet Music Benchmark): PRAIG, CC BY-NC 4.0. One system image (media/smb_scarlatti_L055K330) is shown.
 
 ## Images
 - assets/cut/weiss.jpg: File:Portret van componist en luitspeler Sylvius Leopold Weiss, RP-P-1908-50.jpg, https://commons.wikimedia.org/wiki/File:Portret_van_componist_en_luitspeler_Sylvius_Leopold_Weiss,_RP-P-1908-50.jpg, licence CC0 (greyscaled, resized)
@@ -23,3 +23,7 @@
 
 ## Error atlas screenshots (media/trust)
 - Two screenshots from our internal error atlas (Mathias), showing OLiMPiC scanned lines (CC BY-SA 4.0, UFAL Charles University) next to model output.
+
+## Archive pages in the deck (media/archive)
+- N_V_36_02, N_V_36_04, N_V_36_06: manuscript copy of a piano arrangement of Mahler's Symphony No. 5 (Trauermarsch) by Enguerrand-Friedrich Luehl (1996), Gustav Mahler Archive via ARCHE. Page images: Public Domain Mark 1.0; the archive record says In Copyright (rightsstatements.org InC), licensor Internationale Gustav Mahler Gesellschaft.
+- N_V_31_08, N_LE_31_10: printed piano reductions, Public Domain Mark 1.0 (Gustav Mahler Archive via ARCHE).
