@@ -109,7 +109,7 @@ function benchTable(B){
   document.getElementById("benchtable").innerHTML=h;
 }
 
-const COLS=[["olimpic_scanned","OLiMPiC scanned<br>1,396 lines"],["smb_dev2","SMB dev2<br>909 systems"],["drawn","OLiMPiC drawn<br>1,392 lines"],["lieder_pages","Lieder camera<br>pages"],["quartets_pages","Quartets camera<br>pages"],["imslp_piano","IMSLP piano<br>32 pages"]];
+const COLS=[["olimpic_scanned","OLiMPiC scanned<br>1,396 lines"],["smb_dev2","SMB dev2<br>909 systems"],["drawn","OLiMPiC drawn<br>1,392 lines"],["lieder_pages","Lieder camera<br>pages"],["imslp_piano","IMSLP piano<br>32 pages"]];
 const SHOW=[["ours_full","cs2omr (ours)"],["homr","homr 0.7.1"],["copista-28m","copista-28m"],["Zeus","Zeus"],["Transcoda","Transcoda"],["Audiveris","Audiveris"],["Legato 1","Legato 1"],["Legato 2","Legato 2"],["Cecilia","Cecilia-OMR"],["rokot","rokot-omr-2b"]];
 function pm(s){const m=String(s).replace(",","").match(/[\d.]+/); if(!m) return "n/a"; const v=parseFloat(m[0]); const ap=/about/.test(s)?"~":""; return ap+(v>=1000?(v/1000)+"B":v>=500?(v/1000).toFixed(2)+"B":v+"M");}
 function benchTable2(B){
