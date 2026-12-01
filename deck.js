@@ -78,7 +78,7 @@ async function exampleSlides(examples){
     bar2.append($(`<div class="num"><small>homr</small>${fmt(hn)}</div>`),$(`<div class="num good"><small>cs2omr</small>${fmt(on)}</div>`));
     if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>edits homr / ours</small>${he} / ${oe}</div>`));
     if(ex.page){ st2.firstChild.remove(); const g=$(`<div class="pg"></div>`); g.append(scan(),o); st2.prepend(g); st2.append(bar2);} else st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
-    st2.append($(`<div class="small" style="font-size:.5em">This ${ex.page?'page':'line'}, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).</div>`));
+    st2.append($(`<div class="small" style="font-size:.5em">${ex.page?'This page, OMR-NED (lower is better). Our model: homr cuts the systems, our reader reads them; one run, development page.':'This line, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).'}</div>`));
     out.push(s2);
   }
   return out;

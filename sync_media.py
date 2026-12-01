@@ -5,7 +5,7 @@ from PIL import Image
 SRC = Path("/data/nfs/ruggsea/historical-omr/docs/pitch_media")
 DST = Path(__file__).parent / "media"
 ARCH_KEEP = ["N_V_36_02", "N_V_36_03"]  # the two pages the archive worker judged readable; the others are weak, one is a copyrighted print
-FALLBACK = {"lieder_p008": "A whole page: voice and piano, phone-camera scan (OpenScore Lieder)", "o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
+FALLBACK = {"lieder_p008": "A whole page, camera-set scan (OpenScore Lieder)", "o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
 def png(src, dst):
     im = Image.open(src)
     if im.width > 1600: im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
