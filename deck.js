@@ -65,7 +65,7 @@ async function exampleSlides(examples){
     const bar=$(`<div class="bar fragment"></div>`);
     bar.append(playBtn(base+"homr.mp3","Play homr"));
     bar.append($(`<div class="num"><small>OMR-NED</small>${fmt(hn)}</div>`));
-    if(he!=null) bar.append($(`<div class="num"><small>edits (this line)</small>${he}</div>`));
+    if(he!=null) bar.append($(`<div class="num"><small>errors (this line)</small>${he}</div>`));
     if(ex.page){ st.className="stack pagegrid"; const g=$(`<div class="pg"></div>`); g.append(st.firstChild,h); st.prepend(g); st.append(bar); } else st.append(lab,h,bar);
     const er=errs(nums); if(er) bar.append($(`<div class="small" style="font-size:.5em;flex-basis:100%">homr errors: ${er}</div>`));
     out.push(s1);
@@ -77,7 +77,7 @@ async function exampleSlides(examples){
     const bar2=$(`<div class="bar"></div>`);
     bar2.append(playBtn(base+"ours.mp3","Play cs2omr"),playBtn(base+"truth.mp3","Play the true score"));
     bar2.append($(`<div class="num"><small>homr</small>${fmt(hn)}</div>`),$(`<div class="num good"><small>cs2omr</small>${fmt(on)}</div>`));
-    if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>edits homr / ours</small>${he} / ${oe}</div>`));
+    if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>errors homr / ours</small>${he} / ${oe}</div>`));
     if(ex.page){ st2.firstChild.remove(); const g=$(`<div class="pg"></div>`); g.append(scan(),o); st2.prepend(g); st2.append(bar2);} else st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
     st2.append($(`<div class="small" style="font-size:.5em">${ex.id.startsWith('lieder')?'This page, OMR-NED (lower is better). Our model: homr cuts the systems, our reader reads them; one run, development page.':ex.page?'These four systems, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs). Page chosen as a showcase.':'This line, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).'}</div>`));
     out.push(s2);
@@ -122,7 +122,7 @@ function benchTable2(B){
       const star=ours&&(c==="lieder_pages")?"*":"";
       return `<td class="${x.bold?"best":""}">${x.value.toFixed(3)}${star}</td>`;}).join("")+"</tr>";
   }
-  h+=`</table><p class="small">OMR-NED, lower is better; - means not run or no public number. Bold: ours, same set, same scorer. * 24 development pages only, other systems 64. Quartets: four parts do not fit our piano format today.</p>`;
+  h+=`</table><p class="small">OMR-NED, lower is better; - means not run or no public number. Bold: ours, same set, same scorer. * 24 of 64 pages so far; the other systems report all 64.</p>`;
   document.getElementById("benchtable").innerHTML=h;
 }
 function sizeChart(rows){
