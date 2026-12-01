@@ -4,8 +4,9 @@ from pathlib import Path
 from PIL import Image
 SRC = Path("/data/nfs/ruggsea/historical-omr/docs/pitch_media")
 DST = Path(__file__).parent / "media"
+SKIP = ["olimpic_o0049"]  # its line is the third system of olimpic_page_6404150_p8, which replaces it
 ARCH_KEEP = ["N_V_36_02", "N_V_36_03"]  # the two pages the archive worker judged readable; the others are weak, one is a copyrighted print
-FALLBACK = {"lieder_p008": "A whole page, camera-set scan (OpenScore Lieder)", "o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
+FALLBACK = {"olimpic_page_6404150_p8": "A whole OLiMPiC page: four systems of one song", "lieder_p008": "A whole page, camera-set scan (OpenScore Lieder)", "o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
 def png(src, dst):
     im = Image.open(src)
     if im.width > 1600: im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
@@ -24,7 +25,7 @@ for p in sorted(SRC.iterdir()):
     if p.is_file():
         if p.name in ("benchmarks.json", "benchmarks.md"): shutil.copy2(p, DST / p.name)
         continue
-    if p.name.startswith("_"): continue
+    if p.name.startswith("_") or p.name in SKIP: continue
     if p.name == "archive":
         for a in sorted(p.iterdir()):
             if a.is_dir() and a.name in ARCH_KEEP:
@@ -39,8 +40,8 @@ for p in sorted(SRC.iterdir()):
     copy_dir(p, DST / p.name)
     try: title = json.load(open(p / "numbers.json")).get("title") or "OLiMPiC scanned, line " + json.load(open(p / "numbers.json"))["line_id"]
     except Exception: title = None
-    examples.append({"page": p.name.startswith("lieder_"), "id": p.name, "title": title or FALLBACK.get(p.name, p.name), "src": "OLiMPiC scanned (CC BY-SA 4.0)"})
-examples.sort(key=lambda e: e["page"])
+    examples.append({"page": p.name.startswith(("lieder_", "olimpic_page")), "id": p.name, "title": title or FALLBACK.get(p.name, p.name), "src": "OLiMPiC scanned (CC BY-SA 4.0)"})
+examples.sort(key=lambda e: (e["id"].startswith("lieder_"), not e["id"].startswith("olimpic_page"), e["id"]))
 man = {"examples": examples or None, "archive": archive}
 json.dump(man, open(DST / "manifest.json", "w"), indent=1)
 print(len(examples), "examples,", len(archive), "archive items")

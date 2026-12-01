@@ -51,8 +51,9 @@ async function exampleSlides(examples){
     const base=`media/${ex.id}/`;
     if(STRICT && !(await has(base+"homr.svg") && await has(base+"ours.svg"))) continue;
     const nums=await getJSON(base+"numbers.json");
-    const hn=pick(nums,"homr",["omr_ned_line","omr_ned_page","omr_ned","ned"]), on=pick(nums,"ours",["omr_ned_line","omr_ned_page","omr_ned","ned"]);
-    const he=pick(nums,"homr",["edit_distance","edits","edit_count"]), oe=pick(nums,"ours",["edit_distance","edits","edit_count"]);
+    const sm=(nums||{}).summed;
+    const hn=sm?sm.homr_ned:pick(nums,"homr",["omr_ned_line","omr_ned_page","omr_ned","ned"]), on=sm?sm.ours_ned:pick(nums,"ours",["omr_ned_line","omr_ned_page","omr_ned","ned"]);
+    const he=sm?sm.homr_edits:pick(nums,"homr",["edit_distance","edits","edit_count"]), oe=sm?sm.ours_edits:pick(nums,"ours",["edit_distance","edits","edit_count"]);
     const scan=()=>img(base+"scan.png","scan",ex.fallback);
     const P=ex.page?" page":"";
     // BEFORE
@@ -78,7 +79,7 @@ async function exampleSlides(examples){
     bar2.append($(`<div class="num"><small>homr</small>${fmt(hn)}</div>`),$(`<div class="num good"><small>cs2omr</small>${fmt(on)}</div>`));
     if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>edits homr / ours</small>${he} / ${oe}</div>`));
     if(ex.page){ st2.firstChild.remove(); const g=$(`<div class="pg"></div>`); g.append(scan(),o); st2.prepend(g); st2.append(bar2);} else st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
-    st2.append($(`<div class="small" style="font-size:.5em">${ex.page?'This page, OMR-NED (lower is better). Our model: homr cuts the systems, our reader reads them; one run, development page.':'This line, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).'}</div>`));
+    st2.append($(`<div class="small" style="font-size:.5em">${ex.id.startsWith('lieder')?'This page, OMR-NED (lower is better). Our model: homr cuts the systems, our reader reads them; one run, development page.':ex.page?'These four systems, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs). Page chosen as a showcase.':'This line, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).'}</div>`));
     out.push(s2);
   }
   return out;
