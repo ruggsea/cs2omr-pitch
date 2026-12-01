@@ -85,7 +85,7 @@
      "ours": true,
      "like_for_like": true,
      "n": 64,
-     "text": "0.1088, all 64 pages (24 development + 40 held-out pooled), 1 start; held-out 40 alone 0.1146 (ci95 0.064 to 0.232), development 24 alone 0.0922; development result, not audited",
+     "text": "0.1088, all 64 pages, 1 start: sum of edit distances over sum of predicted symbols of all 64 pages (the page-weighted mean of dev 24 at 0.0922 and test 40 at 0.1146 would be 0.1062); held-out 40 alone 0.1146 (ci95 0.064 to 0.232), development 24 alone 0.0922; development result, not audited",
      "source": [
       "data/eval/results/hero1.mix50.s0.avgB.beam8rerank.vreset.pr/openscore-lieder-camera-test.test.json",
       "data/eval/results/hero1.mix50.s0.avgB.beam8rerank.vreset.pr/openscore-lieder-camera-dev.tuning.json",
@@ -94,8 +94,12 @@
      "bold": true
     },
     "imslp_piano": {
-     "status": "submission pending (decided 2026-12-01, one submission, name cs2omr-dev-checkpoint)",
-     "text": "submission pending (decided 2026-12-01, one submission, name cs2omr-dev-checkpoint)",
+     "status": "number",
+     "value": 0.1469,
+     "text": "0.1469 (cs2omr-dev-checkpoint, single start full stack; leaderboard, hidden truth, musicdiff, 32 pages, 1 submission, our submission)",
+     "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
+     "ours": true,
+     "like_for_like": false,
      "bold": false
     },
     "olimpic_official": {
@@ -173,8 +177,12 @@
      "bold": false
     },
     "imslp_piano": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.1245,
+     "text": "0.1245 (cs2omr-dev-checkpoint-test-time-scaling, pooled rule; leaderboard, hidden truth, musicdiff, 32 pages, 1 submission, our submission)",
+     "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
+     "ours": true,
+     "like_for_like": false,
      "bold": false
     },
     "olimpic_official": {
@@ -260,8 +268,12 @@
      "bold": false
     },
     "imslp_piano": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.1272,
+     "text": "0.1272 (cs2omr-dev-checkpoint-consensus; leaderboard, hidden truth, musicdiff, 32 pages, 1 submission, our submission)",
+     "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
+     "ours": true,
+     "like_for_like": false,
      "bold": false
     },
     "olimpic_official": {
@@ -1203,6 +1215,100 @@
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
+     "bold": false
+    }
+   }
+  },
+  {
+   "system": "Tanin (leaderboard entry)",
+   "key": "tanin",
+   "params_m": "no size",
+   "note": "undocumented, no weights, no size",
+   "cells": {
+    "olimpic_scanned": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "smb_dev2": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "drawn": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "lieder_pages": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "imslp_piano": {
+     "status": "number",
+     "value": 0.1232,
+     "text": "0.1232, 32 pages, 1 submission (MrCanopus, leaderboard, hidden truth)",
+     "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
+     "metric": "OMR-NED",
+     "like_for_like": false,
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "olimpic_official": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    }
+   }
+  },
+  {
+   "system": "Tanin_V1 (leaderboard entry)",
+   "key": "tanin_v1",
+   "params_m": "no size",
+   "note": "undocumented, no weights, no size",
+   "cells": {
+    "olimpic_scanned": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "smb_dev2": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "drawn": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "lieder_pages": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "imslp_piano": {
+     "status": "number",
+     "value": 0.1271,
+     "text": "0.1271, 32 pages, 1 submission (MrCanopus, leaderboard, hidden truth)",
+     "source": "results.csv of guang-yang/IMSLP-Piano-Scores-leaderboard-results (read 2026-12-01 15:3xZ, via team lead)",
+     "metric": "OMR-NED",
+     "like_for_like": false,
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "olimpic_official": {
+     "status": "no public number",
+     "text": "no public number",
      "bold": false
     }
    }
