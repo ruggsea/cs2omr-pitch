@@ -14,7 +14,7 @@ def png(src, dst):
 def copy_dir(s, d):
     d.mkdir(parents=True, exist_ok=True)
     for f in s.iterdir():
-        if not f.is_file(): continue
+        if not f.is_file() or f.suffix == ".musicxml" or "by_hand" in f.name: continue
         t = d / f.name
         if t.exists() and t.stat().st_mtime >= f.stat().st_mtime: continue
         if f.suffix.lower() in (".png", ".jpg"): png(f, t)
