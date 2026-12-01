@@ -1,0 +1,54 @@
+:root{--ink:#241c14;--paper:#efe4cb;--paper2:#e4d5b4;--accent:#8a2b1d;--rule:#b9a57c}
+html,body{background:var(--paper)}
+.reveal-viewport{background:
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.7),transparent 60%),
+  radial-gradient(ellipse at 90% 100%,rgba(150,110,60,.25),transparent 55%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .22 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"),
+  var(--paper)}
+.reveal{font-family:"IM Fell DW Pica","Georgia",serif;color:var(--ink);font-size:30px}
+.reveal h1,.reveal h2,.reveal h3{font-family:"IM Fell English","Georgia",serif;color:var(--ink);text-transform:none;font-weight:400;letter-spacing:.01em}
+.reveal h1{font-size:4.2em;margin:0}
+.reveal h2{font-size:1.6em;border-bottom:1px solid var(--rule);display:inline-block;padding:0 .6em .1em;margin-bottom:.5em}
+.reveal .sub{font-style:italic;font-size:1.2em;margin:.3em 0}
+.reveal .small{font-size:.55em;opacity:.8}
+.reveal .foot{font-size:.55em;font-style:italic;max-width:80%;margin:.8em auto 0}
+.reveal a{color:var(--accent)}
+.reveal figure{margin:0}
+.reveal figcaption{font-size:.5em;font-style:italic;opacity:.8}
+.reveal img{border:none;box-shadow:none;max-width:100%;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6em 1em;max-width:1100px;margin:0 auto}
+.grid2 img,.scanbox img{background:#fff;border:1px solid var(--rule);box-shadow:3px 4px 10px rgba(60,40,10,.25)}
+.pendbox{border:2px dashed var(--rule);padding:1.2em .5em;font-size:.7em;color:#6b5a3a;background:rgba(255,255,255,.25)}
+.pendbox span{font-size:.7em;font-style:italic}
+.score{background:#fff;border:1px solid var(--rule);box-shadow:3px 4px 10px rgba(60,40,10,.25);padding:.2em;position:relative}
+.score img{display:block;width:100%}
+.stack{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:.5em}
+.label{font-size:.55em;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);text-align:left}
+.wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s ease-in-out}
+.wipe.visible{clip-path:inset(0 0 0 0)}
+.reveal .fragment.wipe{opacity:1;visibility:visible}
+.pending{display:flex;align-items:center;justify-content:center;min-height:110px;font-size:.6em;color:#6b5a3a;border:2px dashed var(--rule);background:rgba(255,255,255,.35)}
+.play{font-family:inherit;font-size:.7em;background:var(--ink);color:var(--paper);border:0;padding:.35em 1em;cursor:pointer;letter-spacing:.08em}
+.play[disabled]{opacity:.35;cursor:default}
+.play.on{background:var(--accent)}
+.bar{display:flex;gap:1.2em;align-items:center;justify-content:center;margin-top:.4em;flex-wrap:wrap}
+.num{font-size:1.5em}
+.num small{display:block;font-size:.4em;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.num.good{color:var(--accent)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1em;max-width:1300px;margin:0 auto}
+table.bench{border-collapse:collapse;margin:0 auto;font-size:.62em}
+table.bench th,table.bench td{padding:.25em .9em;border-bottom:1px solid var(--rule);text-align:right}
+table.bench th:first-child,table.bench td:first-child{text-align:left}
+table.bench td.best{font-weight:700;color:var(--accent)}
+table.bench tr.ours td{background:rgba(138,43,29,.08)}
+.sizechart{max-width:900px;margin:0 auto;text-align:left}
+.srow{display:grid;grid-template-columns:11em 1fr 5em;gap:.6em;align-items:center;font-size:.6em;margin:.35em 0}
+.sbar{height:1.1em;background:#7a6a4a}
+.srow.ours .sbar{background:var(--accent)}
+.srow.ours{font-weight:700}
+.credits{list-style:none;padding:0;font-size:.85em;text-align:left;display:inline-block}
+.credits li{margin:.35em 0}
+.cutouts img{position:absolute;pointer-events:none;mix-blend-mode:multiply;opacity:.9}
+.reveal ul{display:block}
+.eg-tag{font-size:.5em;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:700px){.grid2,.vs{grid-template-columns:1fr}.reveal{font-size:22px}}

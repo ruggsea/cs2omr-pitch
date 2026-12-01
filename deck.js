@@ -1,0 +1,118 @@
+// Builds the example and archive slides from media/manifest.json (or defaults), then starts reveal.js.
+const DEFAULT_EXAMPLES = [
+  {id:"o0255", title:"Grazioso, with lyrics between the staves", fallback:"assets/olimpic_o0255.jpg", src:"OLiMPiC scanned (CC BY-SA 4.0)"},
+  {id:"o0300", title:"Repeated chords under a vocal line", fallback:"assets/olimpic_o0300.jpg", src:"OLiMPiC scanned (CC BY-SA 4.0)"},
+  {id:"o0474", title:"Dense sixteenths, pedal marks", fallback:"assets/olimpic_o0474.jpg", src:"OLiMPiC scanned (CC BY-SA 4.0)"},
+];
+const SIZES = [ // parameters in millions
+  ["Zeus (OLiMPiC)",7],["copista-28m",31],["cs2omr (ours)",94,1],["U-MusT",350],["Legato 1 / 2",950],["rokot-omr, Cecilia",2000]];
+const BENCH = { // fallback until media's benchmarks.json lands; from docs/reviews/sota_landscape_1201.md, legato_compare_1201.md
+  columns:["System","Params","OLiMPiC scanned (1,396 dev lines)","SMB dev2 (909 systems)","Lieder camera pages"],
+  rows:[
+   {sys:"cs2omr (ours)",params:"94M",v:["0.096","0.087","0.112 (24 of 64 pages)"],ours:true},
+   {sys:"homr 0.7.1",params:"n/a",v:["0.202","0.267","-"]},
+   {sys:"Zeus",params:"~7M",v:["0.249","-","-"]},
+   {sys:"copista-28m",params:"31M",v:["0.284","0.152","-"]},
+   {sys:"Legato 2",params:"~0.95B",v:["not reported","not reported","0.436 (64 pages)"]},
+   {sys:"Cecilia-OMR",params:"2B",v:["not reported","not reported","0.227 (64 pages)"]},
+  ],
+  note:"Lower is better. Ours: full stack, mean of 3 runs on OLiMPiC and SMB. Dashes: not run. Development lines, not fresh data."};
+
+const $ = (h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
+const pend = (what)=>`<div class="pending">media pending: ${what}</div>`;
+let current=null;
+function stopAudio(){ if(current){current.audio.pause();current.btn.classList.remove("on");current.btn.textContent=current.label;current=null;} }
+function playBtn(url,label){
+  const b=$(`<button class="play" disabled>${label} (pending)</button>`);
+  fetch(url,{method:"HEAD"}).then(r=>{ if(!r.ok) return; b.disabled=false; b.textContent=label;
+    const a=new Audio(url); a.preload="none";
+    a.onended=()=>stopAudio();
+    b.onclick=()=>{ if(current&&current.btn===b){stopAudio();return;} stopAudio(); a.currentTime=0; a.play(); b.classList.add("on"); b.textContent="Stop"; current={audio:a,btn:b,label}; };
+  }).catch(()=>{});
+  return b;
+}
+function img(url,alt,fallback){
+  const wrap=document.createElement("div"); wrap.className="score";
+  const i=new Image(); i.alt=alt; i.loading="lazy"; i.src=url;
+  i.onerror=()=>{ if(fallback && i.dataset.fb!=="1"){i.dataset.fb="1";i.src=fallback;} else {wrap.className="";wrap.innerHTML=pend(alt);} };
+  wrap.appendChild(i); return wrap;
+}
+async function getJSON(u){ try{const r=await fetch(u,{cache:"no-cache"}); return r.ok?await r.json():null;}catch(e){return null;} }
+const fmt=(x)=> (typeof x==="number")? x.toFixed(4): (x??"pending");
+function pick(n,who,keys){ if(!n||!n[who]) return null; for(const k of keys) if(n[who][k]!=null) return n[who][k]; return null; }
+
+async function exampleSlides(examples){
+  const out=[];
+  for(const ex of examples){
+    const base=`media/${ex.id}/`;
+    const nums=await getJSON(base+"numbers.json");
+    const hn=pick(nums,"homr",["omr_ned","ned"]), on=pick(nums,"ours",["omr_ned","ned"]);
+    const he=pick(nums,"homr",["edits","edit_count","errors"]), oe=pick(nums,"ours",["edits","edit_count","errors"]);
+    const scan=()=>img(base+"scan.png","scan",ex.fallback);
+    // BEFORE
+    const s1=$(`<section><div class="eg-tag">Before: the best program until now (homr)</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">This is the scan. Now watch homr read it. Click the fragment to wipe the transcription in, then play it. It sounds wrong: wrong notes, missing voices. ${ex.src}.</aside></section>`);
+    const st=s1.querySelector(".stack");
+    st.append(scan());
+    const lab=$(`<div class="label fragment">What homr writes down</div>`);
+    const h=img(base+"homr.svg","homr transcription"); h.classList.add("fragment","wipe");
+    const bar=$(`<div class="bar fragment"></div>`);
+    bar.append(playBtn(base+"homr.mp3","Play homr"));
+    bar.append($(`<div class="num"><small>OMR-NED</small>${fmt(hn)}</div>`));
+    if(he!=null) bar.append($(`<div class="num"><small>edits</small>${he}</div>`));
+    st.append(lab,h,bar); out.push(s1);
+    // AFTER
+    const s2=$(`<section><div class="eg-tag">After: cs2omr</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">Same scan. Our model, 94 million parameters. Numbers: homr 0.2016 against ours 0.0956 on average over the 1,396 development lines, full stack, mean of three runs. Play ours, then the true score for comparison.</aside></section>`);
+    const st2=s2.querySelector(".stack");
+    st2.append(scan());
+    const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe");
+    const bar2=$(`<div class="bar"></div>`);
+    bar2.append(playBtn(base+"ours.mp3","Play cs2omr"),playBtn(base+"truth.mp3","Play the true score"));
+    bar2.append($(`<div class="num"><small>homr</small>${fmt(hn)}</div>`),$(`<div class="num good"><small>cs2omr</small>${fmt(on)}</div>`));
+    if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>edits homr / ours</small>${he} / ${oe}</div>`));
+    st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
+    st2.append($(`<div class="small" style="font-size:.5em">All lines: homr 0.2016 vs cs2omr 0.0956 (mean of 3 runs, 1,396 development lines, lower is better).</div>`));
+    out.push(s2);
+  }
+  return out;
+}
+async function archiveSlides(items){
+  const intro=$(`<section><h2>Music nobody played for a long time</h2><p class="sub">Archives hold thousands of printed pages that no one can search, hear or study.</p><aside class="notes">Now the point of it. ARCHE, e-lautenwerk: pages in archives that only exist as images. With the model we take a page and we can play it.</aside></section>`);
+  const out=[intro];
+  if(!items.length){ out.push($(`<section><h3>Archive pages</h3>${pend("archive worker has not delivered yet")}</section>`)); return out; }
+  for(const it of items){
+    const base=`media/archive/${it.id}/`; const src=await getJSON(base+"source.json");
+    const s=$(`<section><div class="eg-tag">${it.title||it.id}</div><div class="stack"></div><aside class="notes">A page from ${it.title||it.id}. Scan, then our transcription, then play it.</aside></section>`);
+    const st=s.querySelector(".stack"); st.append(img(base+"scan.png","archive scan"));
+    const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe"); st.append(o);
+    const bar=$(`<div class="bar"></div>`); bar.append(playBtn(base+"ours.mp3","Play this page")); st.append(bar);
+    if(src) st.append($(`<div class="small" style="font-size:.45em">Source: <a href="${src.url||src.source_url||"#"}">${src.title||src.url||it.id}</a>. Licence: ${src.licence||src.license||"see CREDITS.md"}</div>`));
+    out.push(s);
+  }
+  return out;
+}
+function benchTable(B){
+  const best=B.columns.slice(2).map((_,c)=>Math.min(...B.rows.map(r=>parseFloat(r.v[c])).filter(x=>!isNaN(x))));
+  let h=`<table class="bench"><tr>${B.columns.map(c=>`<th>${c}</th>`).join("")}</tr>`;
+  for(const r of B.rows){ h+=`<tr class="${r.ours?"ours":""}"><td>${r.sys}</td><td>${r.params}</td>`+r.v.map((v,c)=>`<td class="${parseFloat(v)===best[c]?"best":""}">${v}</td>`).join("")+"</tr>"; }
+  h+=`</table><p class="small">${B.note||""}</p>`;
+  document.getElementById("benchtable").innerHTML=h;
+}
+function sizeChart(rows){
+  const lo=Math.log(5), hi=Math.log(2200);
+  document.getElementById("sizechart").innerHTML=`<div class="sizechart">`+rows.map(([n,m,o])=>{
+    const w=100*(Math.log(m)-lo)/(hi-lo); const lab=m>=1000?(m/1000)+"B":m+"M";
+    return `<div class="srow ${o?"ours":""}"><span>${n}</span><span><div class="sbar" style="width:${w}%"></div></span><span>${lab}</span></div>`;}).join("")+`</div>`;
+}
+(async()=>{
+  const man=await getJSON("media/manifest.json");
+  const examples=(man&&man.examples)||DEFAULT_EXAMPLES;
+  const items=(man&&man.archive)||[];
+  const ea=document.getElementById("examples-anchor"), aa=document.getElementById("archive-anchor");
+  for(const s of await exampleSlides(examples)) ea.before(s); ea.remove();
+  for(const s of await archiveSlides(items)) aa.before(s); aa.remove();
+  const bj=await getJSON("media/benchmarks.json");
+  benchTable(bj&&bj.columns&&bj.rows? bj : BENCH);
+  sizeChart((bj&&bj.sizes)||SIZES);
+  Reveal.initialize({hash:true,controls:true,progress:true,slideNumber:"c/t",transition:"fade",width:1400,height:800,margin:.04,plugins:[RevealNotes]});
+  Reveal.on("slidechanged",stopAudio);
+})();

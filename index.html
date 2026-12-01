@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>cs2omr: reading scanned piano scores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+DW+Pica:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="reveal"><div class="slides" id="slides">
+
+<section class="title-slide">
+  <div class="cutouts" data-cut="title"></div>
+  <h1>cs2omr</h1>
+  <p class="sub">A 94M-parameter model that reads scanned piano scores</p>
+  <p class="small">Hackathon, 1 December 2026<br>Ruggero, Alina, Hussam, Kirill, Tim, Mathias</p>
+  <aside class="notes">Working name cs2omr. One sentence: we built a small model that looks at a photo of a piano score and writes the music down. Today: what it reads, how it compares to the best program that existed before, and what it makes playable.</aside>
+</section>
+
+<section id="data">
+  <h2>The data: real scans of real scores</h2>
+  <div class="grid2">
+    <figure><img src="assets/olimpic_o0255.jpg" alt="OLiMPiC scan"><figcaption>OLiMPiC scanned, one system</figcaption></figure>
+    <figure><img src="assets/olimpic_o0474.jpg" alt="OLiMPiC scan"><figcaption>OLiMPiC scanned, one system</figcaption></figure>
+    <figure><img src="assets/olimpic_o0300.jpg" alt="OLiMPiC scan"><figcaption>OLiMPiC scanned, one system</figcaption></figure>
+    <figure class="pend" id="smbfig"><div class="pendbox">SMB dev2 system<br><span>image withheld: licence says no redistribution</span></div><figcaption>SMB (PRAIG), CC BY-NC</figcaption></figure>
+  </div>
+  <p class="small">OLiMPiC: Charles University (UFAL), CC BY-SA 4.0. SMB: PRAIG Sheet Music Benchmark, CC BY-NC 4.0. Each is one staff pair cut from a printed page.</p>
+  <aside class="notes">These are our benchmark sets. Each image is one line of piano music, two staves. Dirty paper, skew, bleed-through, lyrics from the vocal line underneath. The task: write down every note. The 1,396 OLiMPiC lines are our development lines.</aside>
+</section>
+
+<!-- example slides are inserted here by deck.js -->
+<section id="examples-anchor" hidden></section>
+
+<section id="archive-anchor" hidden></section>
+
+<section id="field">
+  <h2>Against the field</h2>
+  <p class="small">OMR-NED, edit distance divided by true length. Lower is better. Our reader in bold where best.</p>
+  <div id="benchtable"></div>
+  <aside class="notes">Same lines, same scorer, one row per system. Ours is the full stack: averaged weights, beam search with a bar-sum rerank, voice-block reset. Numbers are development lines; say that out loud.</aside>
+</section>
+
+<section id="size">
+  <h2>Smaller and better</h2>
+  <div id="sizechart"></div>
+  <p class="foot">Honest footnote: scores are on development lines we tuned on, not on fresh data. Piano only today; the multi-part format is measured and next. The model adapts to other repertoires with more data. Bars are on a log scale.</p>
+  <aside class="notes">Our model has 94 million parameters. Legato is ten times larger, the 2B systems twenty times. Zeus and copista are smaller but score worse on our lines. Be plain about the caveats: development lines, piano only.</aside>
+</section>
+
+<section id="credits">
+  <h2>Who did what</h2>
+  <ul class="credits">
+    <li><b>Alina</b>: reinforcement learning with music rules</li>
+    <li><b>Hussam</b>: decoder studies</li>
+    <li><b>Kirill</b>: scan damage</li>
+    <li><b>Tim</b>: bar-sum rerank, voice-block reset, overnight lab</li>
+    <li><b>Mathias</b>: error analysis</li>
+    <li><b>Ruggero</b>: the whole thing together</li>
+  </ul>
+  <p class="small">Images: see <a href="CREDITS.md">CREDITS.md</a>. Code and data licences in the repository.</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
