@@ -240,9 +240,19 @@
      "bold": true
     },
     "confirm": {
-     "status": "not run",
-     "text": "not run",
-     "bold": false
+     "status": "number",
+     "value": 0.0875,
+     "values": [
+      0.0865,
+      0.0877,
+      0.0882
+     ],
+     "n": 1076,
+     "ours": true,
+     "like_for_like": true,
+     "text": "0.0875 mean of 3 starts (0.0865 / 0.0877 / 0.0882), n=1,076 lines; one look at the confirm split, not audited",
+     "source": "data/eval/results/hero1.mix50.s{0,1,2}.avgB.beam8rerank.vreset/olimpic-scanned.confirm.json",
+     "bold": true
     },
     "ser_dev": {
      "status": "not computed",
@@ -468,9 +478,14 @@
      "bold": true
     },
     "confirm": {
-     "status": "not run",
-     "text": "not run",
-     "bold": false
+     "status": "number",
+     "value": 0.0819,
+     "n": 1076,
+     "ours": true,
+     "like_for_like": true,
+     "text": "0.0819, n=1,076 lines, 1 run, ci95 0.063 to 0.103; one look at the confirm split, not audited",
+     "source": "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset/olimpic-scanned.confirm.rescore-20261201T185438Z-e75d65.json (the plain confirm.json holds a spent 1.0 from an incomplete first build)",
+     "bold": true
     },
     "ser_dev": {
      "status": "number",
@@ -588,8 +603,13 @@
      "bold": false
     },
     "confirm": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.1352,
+     "n": 1076,
+     "text": "0.1352, n=1,076 lines, 1 run, ci95 0.105 to 0.168; ours, step 96k greedy, start 0 only (other starts not on artemis yet); one look at the confirm split, not audited",
+     "source": "data/eval/results/hero1.mix50.s0.step96000/olimpic-scanned.confirm.json",
+     "like_for_like": true,
+     "ours": true,
      "bold": false
     },
     "ser_dev": {
