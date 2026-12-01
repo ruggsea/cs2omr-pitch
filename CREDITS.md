@@ -20,3 +20,6 @@
 
 ## Lieder example (media/lieder_p008)
 - OpenScore Lieder camera set, CC BY 4.0.
+
+## Error atlas screenshots (media/trust)
+- Two screenshots from our internal error atlas (Mathias), showing OLiMPiC scanned lines (CC BY-SA 4.0, UFAL Charles University) next to model output.
