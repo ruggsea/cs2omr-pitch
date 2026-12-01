@@ -85,14 +85,14 @@ async function exampleSlides(examples){
   return out;
 }
 async function archiveSlides(items){
-  const intro=$(`<section><h2>Music that only exists as a scan</h2><p class="sub">Archives hold thousands of manuscript pages that no one can search or hear.</p><aside class="notes">Now the point of it. ARCHE, e-lautenwerk: pages in archives that only exist as images. With the model we take a page and we can play it.</aside></section>`);
+  const intro=$(`<section><h2>Music that only exists as a scan</h2><p class="sub">Archives hold thousands of pages that no one can search or hear. We read them and play them.</p><aside class="notes">Now the point of it. ARCHE, e-lautenwerk: pages in archives that only exist as images. With the model we take a page and we can play it.</aside></section>`);
   const out=[intro];
   if(STRICT) items=items.filter(()=>true);
   if(!items.length && STRICT) return [];
   if(!items.length){ out.push($(`<section><h3>Archive pages</h3>${pend("archive worker has not delivered yet")}</section>`)); return out; }
   for(const it of items){
     const base=`media/archive/${it.id}/`; if(STRICT && !(await has(base+"ours.svg"))) continue; const src=await getJSON(base+"source.json");
-    const s=$(`<section><div class="eg-tag">${it.title||it.id}</div><div class="stack pagegrid"></div><aside class="notes">A handwritten piano arrangement of Mahler, kept in the Gustav Mahler Archive (ARCHE). Scan on the left. Click: our transcription. Play it. Not checked note by note: bars are plausible, some rhythms are wrong.</aside></section>`);
+    const s=$(`<section><div class="eg-tag">${it.title||it.id}</div><div class="stack pagegrid"></div><aside class="notes">A printed piano reduction of Mahler, kept in the Gustav Mahler Archive (ARCHE), public domain. Scan on the left. Click: our transcription. Play it. There is no true score, so nobody has checked it note by note; by eye the piano part is close. The voice staff on the Lied page is not read.</aside></section>`);
     const st=s.querySelector(".stack"); const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe"); const g=$(`<div class="pg"></div>`); g.append(img(base+"scan.jpg","archive scan"),o); st.append(g);
     const bar=$(`<div class="bar"></div>`); bar.append(playBtn(base+"ours.mp3","Play this page")); st.append(bar);
     if(src) st.append($(`<div class="small" style="font-size:.45em">ARCHE, Gustav Mahler Archive: <a href="${src.page_url}">${src.source_title}</a>. Scan licence: ${src.licence_page_image}</div>`));
