@@ -96,6 +96,7 @@ async function archiveSlides(items){
     const st=s.querySelector(".stack"); const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe"); const g=$(`<div class="pg"></div>`); g.append(img(base+"scan.jpg","archive scan"),o); st.append(g);
     const bar=$(`<div class="bar"></div>`); bar.append(playBtn(base+"ours.mp3","Play this page")); st.append(bar);
     if(src) st.append($(`<div class="small" style="font-size:.45em">ARCHE, Gustav Mahler Archive: <a href="${src.page_url}">${src.source_title}</a>. Scan licence: ${src.licence_page_image}</div>`));
+    if(src&&src.time_signature&&/^WRONG/.test(src.time_signature.verdict||"")) st.append($(`<div class="small" style="font-size:.45em">Not checked note by note. Time signature printed as ${src.time_signature.ours}, the scan says ${src.time_signature.on_scan.split(" at")[0]}; same bar length.</div>`));
     out.push(s);
   }
   return out;
