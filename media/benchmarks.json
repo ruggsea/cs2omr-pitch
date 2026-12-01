@@ -6,7 +6,7 @@
   "drawn": "OLiMPiC drawn twins, 1,392 lines (OMR-NED, our scorer)",
   "lieder_pages": "Lieder camera, all 64 pages (OMR-NED, page level)",
   "imslp_piano": "IMSLP piano leaderboard, 32 pages (their OMR-NED)",
-  "ser_dev": "OLiMPiC scanned DEV lines, 1,396, official SER (authors' scorer, not our OMR-NED; not the test split)",
+  "ser_dev": "OLiMPiC SER (paper metric), dev split = our 1,396 tuning lines, in percent",
   "olimpic_official": "Official OLiMPiC scanned test, 1,493 systems (their SER)"
  },
  "rows": [
@@ -709,7 +709,7 @@
     "olimpic_official": {
      "status": "number",
      "value": 17.72,
-     "text": "SER 17.72 (TEDn 18.40), 1,493 systems, with augmentation, paper",
+     "text": "SER 17.72 (TEDn 18.40), paper, test split (1,493 systems), not the same lines",
      "source": "arXiv 2403.13763 Table 3",
      "metric": "SER",
      "like_for_like": false,
@@ -1069,7 +1069,7 @@
     "olimpic_official": {
      "status": "number",
      "value": 13.67,
-     "text": "SER 13.67, 1,493 systems (multitask with MIDI-to-audio, paper)",
+     "text": "SER 13.67, paper, test split (1,493 systems), not the same lines (multitask with MIDI-to-audio)",
      "source": "arXiv 2505.12863 Table VII",
      "metric": "SER",
      "like_for_like": false,
