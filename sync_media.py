@@ -1,0 +1,40 @@
+"""Copy the project's pitch_media folder into media/, compress, rebuild media/manifest.json. Idempotent."""
+import json, shutil, sys
+from pathlib import Path
+from PIL import Image
+SRC = Path("/data/nfs/ruggsea/historical-omr/docs/pitch_media")
+DST = Path(__file__).parent / "media"
+FALLBACK = {"o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
+def png(src, dst):
+    im = Image.open(src)
+    if im.width > 1600: im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+    im.save(dst, optimize=True)
+def copy_dir(s, d):
+    d.mkdir(parents=True, exist_ok=True)
+    for f in s.iterdir():
+        if not f.is_file(): continue
+        t = d / f.name
+        if t.exists() and t.stat().st_mtime >= f.stat().st_mtime: continue
+        if f.suffix.lower() == ".png": png(f, t)
+        else: shutil.copy2(f, t)
+if not SRC.exists(): sys.exit("pitch_media not there yet")
+examples, archive = [], []
+for p in sorted(SRC.iterdir()):
+    if p.is_file():
+        if p.name in ("benchmarks.json", "benchmarks.md"): shutil.copy2(p, DST / p.name)
+        continue
+    if p.name == "archive":
+        for a in sorted(p.iterdir()):
+            if a.is_dir():
+                copy_dir(a, DST / "archive" / a.name)
+                try: title = json.load(open(a / "source.json")).get("title", a.name)
+                except Exception: title = a.name
+                archive.append({"id": a.name, "title": title})
+        continue
+    copy_dir(p, DST / p.name)
+    try: title = json.load(open(p / "numbers.json")).get("title")
+    except Exception: title = None
+    examples.append({"id": p.name, "title": title or FALLBACK.get(p.name, p.name), "src": "OLiMPiC scanned (CC BY-SA 4.0)"})
+man = {"examples": examples or None, "archive": archive}
+json.dump(man, open(DST / "manifest.json", "w"), indent=1)
+print(len(examples), "examples,", len(archive), "archive items")

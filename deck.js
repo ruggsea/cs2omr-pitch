@@ -34,7 +34,7 @@ function playBtn(url,label){
 function img(url,alt,fallback){
   const wrap=document.createElement("div"); wrap.className="score";
   const i=new Image(); i.alt=alt; i.loading="lazy"; i.src=url;
-  i.onerror=()=>{ if(fallback && i.dataset.fb!=="1"){i.dataset.fb="1";i.src=fallback;} else {wrap.className="";wrap.innerHTML=pend(alt);} };
+  i.onerror=()=>{ if(fallback && i.dataset.fb!=="1"){i.dataset.fb="1";i.src=fallback;} else {wrap.classList.remove("score");wrap.innerHTML=pend(alt);} };
   wrap.appendChild(i); return wrap;
 }
 async function getJSON(u){ try{const r=await fetch(u,{cache:"no-cache"}); return r.ok?await r.json():null;}catch(e){return null;} }
