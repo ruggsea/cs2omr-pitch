@@ -18,13 +18,15 @@ const BENCH = { // fallback until media's benchmarks.json lands; from docs/revie
   ],
   note:"Lower is better. Ours: full stack, mean of 3 runs on OLiMPiC and SMB. Dashes: not run. Development lines, not fresh data."};
 
+const STRICT = false; // set true at the freeze: anything without media is dropped instead of shown as pending
+const has=async u=>{try{return (await fetch(u,{method:'HEAD'})).ok}catch(e){return false}};
 const $ = (h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
 const pend = (what)=>`<div class="pending">media pending: ${what}</div>`;
 let current=null;
 function stopAudio(){ if(current){current.audio.pause();current.btn.classList.remove("on");current.btn.textContent=current.label;current=null;} }
 function playBtn(url,label){
   const b=$(`<button class="play" disabled>${label} (pending)</button>`);
-  fetch(url,{method:"HEAD"}).then(r=>{ if(!r.ok) return; b.disabled=false; b.textContent=label;
+  fetch(url,{method:"HEAD"}).then(r=>{ if(!r.ok){ if(STRICT) b.remove(); return;} b.disabled=false; b.textContent=label;
     const a=new Audio(url); a.preload="none";
     a.onended=()=>stopAudio();
     b.onclick=()=>{ if(current&&current.btn===b){stopAudio();return;} stopAudio(); a.currentTime=0; a.play(); b.classList.add("on"); b.textContent="Stop"; current={audio:a,btn:b,label}; };
@@ -34,17 +36,18 @@ function playBtn(url,label){
 function img(url,alt,fallback){
   const wrap=document.createElement("div"); wrap.className="score";
   const i=new Image(); i.alt=alt; i.loading="lazy"; i.src=url;
-  i.onerror=()=>{ if(fallback && i.dataset.fb!=="1"){i.dataset.fb="1";i.src=fallback;} else {wrap.classList.remove("score");wrap.innerHTML=pend(alt);} };
+  i.onerror=()=>{ if(fallback && i.dataset.fb!=="1"){i.dataset.fb="1";i.src=fallback;} else if(STRICT){wrap.remove();} else {wrap.classList.remove("score");wrap.innerHTML=pend(alt);} };
   wrap.appendChild(i); return wrap;
 }
 async function getJSON(u){ try{const r=await fetch(u,{cache:"no-cache"}); return r.ok?await r.json():null;}catch(e){return null;} }
-const fmt=(x)=> (typeof x==="number")? x.toFixed(4): (x??"pending");
+const fmt=(x)=> (typeof x==="number")? x.toFixed(4): (x??(STRICT?"":"pending"));
 function pick(n,who,keys){ if(!n||!n[who]) return null; for(const k of keys) if(n[who][k]!=null) return n[who][k]; return null; }
 
 async function exampleSlides(examples){
   const out=[];
   for(const ex of examples){
     const base=`media/${ex.id}/`;
+    if(STRICT && !(await has(base+"homr.svg") && await has(base+"ours.svg"))) continue;
     const nums=await getJSON(base+"numbers.json");
     const hn=pick(nums,"homr",["omr_ned","ned"]), on=pick(nums,"ours",["omr_ned","ned"]);
     const he=pick(nums,"homr",["edits","edit_count","errors"]), oe=pick(nums,"ours",["edits","edit_count","errors"]);
@@ -78,9 +81,11 @@ async function exampleSlides(examples){
 async function archiveSlides(items){
   const intro=$(`<section><h2>Music nobody played for a long time</h2><p class="sub">Archives hold thousands of printed pages that no one can search, hear or study.</p><aside class="notes">Now the point of it. ARCHE, e-lautenwerk: pages in archives that only exist as images. With the model we take a page and we can play it.</aside></section>`);
   const out=[intro];
+  if(STRICT) items=items.filter(()=>true);
+  if(!items.length && STRICT) return [];
   if(!items.length){ out.push($(`<section><h3>Archive pages</h3>${pend("archive worker has not delivered yet")}</section>`)); return out; }
   for(const it of items){
-    const base=`media/archive/${it.id}/`; const src=await getJSON(base+"source.json");
+    const base=`media/archive/${it.id}/`; if(STRICT && !(await has(base+"ours.svg"))) continue; const src=await getJSON(base+"source.json");
     const s=$(`<section><div class="eg-tag">${it.title||it.id}</div><div class="stack"></div><aside class="notes">A page from ${it.title||it.id}. Scan, then our transcription, then play it.</aside></section>`);
     const st=s.querySelector(".stack"); st.append(img(base+"scan.png","archive scan"));
     const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe"); st.append(o);
@@ -109,7 +114,9 @@ function sizeChart(rows){
   const items=(man&&man.archive)||[];
   const ea=document.getElementById("examples-anchor"), aa=document.getElementById("archive-anchor");
   for(const s of await exampleSlides(examples)) ea.before(s); ea.remove();
-  for(const s of await archiveSlides(items)) aa.before(s); aa.remove();
+  let arch=await archiveSlides(items); if(STRICT && arch.length<=1) arch=[];
+  for(const s of arch) aa.before(s); aa.remove();
+  if(STRICT){const f=document.getElementById('smbfig'); if(f) f.remove();}
   const bj=await getJSON("media/benchmarks.json");
   benchTable(bj&&bj.columns&&bj.rows? bj : BENCH);
   sizeChart((bj&&bj.sizes)||SIZES);
