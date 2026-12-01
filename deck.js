@@ -102,10 +102,10 @@ function benchTable(B){
 }
 
 const COLS=[["olimpic_scanned","OLiMPiC scanned<br>1,396 lines"],["smb_dev2","SMB dev2<br>909 systems"],["drawn","OLiMPiC drawn<br>1,392 lines"],["lieder_pages","Lieder camera<br>pages"],["imslp_piano","IMSLP piano<br>32 pages"]];
-const SHOW=[["ours_pool","cs2omr, pooled (3 decodes)"],["ours_consensus","cs2omr, best decoding"],["ours_full","cs2omr, full stack"],["ours_single","cs2omr, single weight"],["homr","homr 0.7.1"],["copista-28m","copista-28m"],["Zeus","Zeus"],["Transcoda","Transcoda"],["Audiveris","Audiveris"],["Legato 1","Legato 1"],["Legato 2","Legato 2"],["Cecilia","Cecilia-OMR"],["rokot","rokot-omr-2b"]];
+const SHOW=[["ours_pool","cs2omr, pooled (test-time scaling)"],["ours_consensus","cs2omr, best decoding"],["ours_full","cs2omr, full stack"],["ours_single","cs2omr, single weight"],["homr","homr 0.7.1"],["copista-28m","copista-28m"],["Zeus","Zeus"],["Transcoda","Transcoda"],["Audiveris","Audiveris"],["Legato 1","Legato 1"],["Legato 2","Legato 2"],["Cecilia","Cecilia-OMR"],["rokot","rokot-omr-2b"]];
 function pm(s){const m=String(s).replace(",","").match(/[\d.]+/); if(!m) return "n/a"; const v=parseFloat(m[0]); const ap=/about/.test(s)?"~":""; return ap+(v>=1000?(v/1000)+"B":v>=500?(v/1000).toFixed(2)+"B":v+"M");}
 function benchTable2(B){
-  if(!B.rows.find(r=>r.key==="ours_pool")) B.rows.unshift({key:"ours_pool",system:"Ours, pooled",params_m:"94",cells:{olimpic_scanned:{status:"number",value:0.0857},smb_dev2:{status:"number",value:0.0776},drawn:{status:"number",value:0.0606}}});
+  if(!B.rows.find(r=>r.key==="ours_pool")) B.rows.unshift({key:"ours_pool",system:"Ours, pooled",params_m:"94",cells:{olimpic_scanned:{status:"number",value:0.0839},smb_dev2:{status:"number",value:0.0769},drawn:{status:"number",value:0.0573}}});
   let h=`<table class="bench"><tr><th>System</th><th>Params</th>${COLS.map(c=>`<th>${c[1]}</th>`).join("")}</tr>`;
   for(const [k,label] of SHOW){
     const r=B.rows.find(r=>r.key===k)||B.rows.find(r=>(r.key||r.system).startsWith(k)||r.system.startsWith(k)); if(!r) continue;
