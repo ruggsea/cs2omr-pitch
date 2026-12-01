@@ -18,7 +18,7 @@ const BENCH = { // fallback until media's benchmarks.json lands; from docs/revie
   ],
   note:"Lower is better. Ours: full stack, mean of 3 runs on OLiMPiC and SMB. Dashes: not run. Development lines, not fresh data."};
 
-const STRICT = false; // set true at the freeze: anything without media is dropped instead of shown as pending
+const STRICT = true; // set true at the freeze: anything without media is dropped instead of shown as pending
 const has=async u=>{try{return (await fetch(u,{method:'HEAD'})).ok}catch(e){return false}};
 const $ = (h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
 const pend = (what)=>`<div class="pending">media pending: ${what}</div>`;
