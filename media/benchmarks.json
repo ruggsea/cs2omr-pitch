@@ -2,6 +2,7 @@
  "date": "2026-12-01",
  "columns": {
   "olimpic_scanned": "OLiMPiC scanned tuning, 1,396 lines (OMR-NED, our scorer)",
+  "confirm": "OLiMPiC scanned CONFIRM, 1,076 held-out lines (OMR-NED, our scorer)",
   "smb_dev2": "SMB dev2, 909 systems (OMR-NED, our scorer)",
   "drawn": "OLiMPiC drawn twins, 1,392 lines (OMR-NED, our scorer)",
   "lieder_pages": "Lieder camera, all 64 pages (OMR-NED, page level)",
@@ -102,6 +103,16 @@
      "value": 0.0867,
      "text": "0.0867, n=221 pages, 1 run, pooled + triplet repair; homr cutter + our reader; development result, not audited",
      "source": "data/tmp_pagereader_beam/pool3repair/smb-dev2-pages",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
+    },
+    "confirm": {
+     "status": "number",
+     "value": 0.0756,
+     "n": 1076,
+     "text": "0.0756, n=1,076 lines, 1 run, ci95 0.058 to 0.095; ours, pooled beam-16 + bar-sum filter + triplet repair + medoid + voice reset; one look at the confirm split, not audited",
+     "source": "data/eval/results/hero1.mix50.tts.climb.poolbar3.avgB.rep/olimpic-scanned.confirm.json",
      "like_for_like": true,
      "ours": true,
      "bold": true
@@ -228,6 +239,11 @@
      "ours": true,
      "bold": true
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -333,6 +349,11 @@
      "like_for_like": true,
      "ours": true,
      "bold": true
+    },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
     },
     "ser_dev": {
      "status": "number",
@@ -445,6 +466,11 @@
      "like_for_like": true,
      "ours": true,
      "bold": true
+    },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
     },
     "ser_dev": {
      "status": "number",
@@ -561,6 +587,11 @@
      "text": "pending",
      "bold": false
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -665,6 +696,15 @@
      "like_for_like": true,
      "bold": false
     },
+    "confirm": {
+     "status": "number",
+     "value": 0.2049,
+     "n": 1076,
+     "text": "0.2049, n=1,076 lines, 1 run, ci95 0.179 to 0.232; our run, not audited",
+     "source": "data/eval/results/homr-0.7.1/olimpic-scanned.confirm.json",
+     "like_for_like": true,
+     "bold": false
+    },
     "ser_dev": {
      "status": "number",
      "value": 17.18,
@@ -766,6 +806,15 @@
      "like_for_like": true,
      "bold": false
     },
+    "confirm": {
+     "status": "number",
+     "value": 0.2911,
+     "n": 1076,
+     "text": "0.2911, n=1,076 lines, 1 run, ci95 0.240 to 0.352; our run, not audited",
+     "source": "data/eval/results/copista-28m-1.3.4/olimpic-scanned.confirm.json",
+     "like_for_like": true,
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -853,6 +902,11 @@
      "bold": false
     },
     "smb_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "confirm": {
      "status": "not run",
      "text": "not run",
      "bold": false
@@ -953,6 +1007,15 @@
      "like_for_like": true,
      "bold": false
     },
+    "confirm": {
+     "status": "number",
+     "value": 0.2534,
+     "n": 1076,
+     "text": "0.2534, n=1,076 lines, 1 run, ci95 0.214 to 0.293; our run, not audited (scorer 6150e6e2)",
+     "source": "data/eval/results/zeus-olimpic-1.0/olimpic-scanned.confirm.json",
+     "like_for_like": false,
+     "bold": false
+    },
     "ser_dev": {
      "status": "number",
      "value": 15.59,
@@ -1005,6 +1068,11 @@
      "bold": false
     },
     "smb_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "confirm": {
      "status": "not run",
      "text": "not run",
      "bold": false
@@ -1062,6 +1130,11 @@
      "bold": false
     },
     "smb_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "confirm": {
      "status": "not run",
      "text": "not run",
      "bold": false
@@ -1159,6 +1232,11 @@
      "like_for_like": true,
      "bold": false
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -1244,6 +1322,11 @@
      "text": "not run",
      "bold": false
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -1301,6 +1384,11 @@
      "bold": false
     },
     "smb_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "confirm": {
      "status": "not run",
      "text": "not run",
      "bold": false
@@ -1366,6 +1454,11 @@
      "text": "not run",
      "bold": false
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -1419,6 +1512,11 @@
      "bold": false
     },
     "smb_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "confirm": {
      "status": "not run",
      "text": "not run",
      "bold": false
@@ -1480,6 +1578,11 @@
      "text": "not run",
      "bold": false
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -1537,6 +1640,11 @@
      "text": "not run",
      "bold": false
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -1590,6 +1698,11 @@
      "text": "not run",
      "bold": false
     },
+    "confirm": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
     "ser_dev": {
      "status": "not computed",
      "text": "not computed",
@@ -1604,6 +1717,11 @@
    "note": "undocumented, no weights, no size",
    "cells": {
     "olimpic_scanned": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "confirm": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
@@ -1661,6 +1779,11 @@
    "note": "undocumented, no weights, no size",
    "cells": {
     "olimpic_scanned": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "confirm": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
