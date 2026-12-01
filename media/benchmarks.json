@@ -6,7 +6,10 @@
   "drawn": "OLiMPiC drawn twins, 1,392 lines (OMR-NED, our scorer)",
   "lieder_pages": "Lieder camera, all 64 pages (OMR-NED, page level)",
   "smb_pages": "SMB dev2 whole pages, 221 pages (OMR-NED, page level)",
-  "musicorpus": "MusiCorpus val, 198 handwritten pages (OMR-NED, page level)",
+  "quartets_all": "Quartets camera, all 252 pages (OMR-NED, page level)",
+  "musicorpus_all": "MusiCorpus, all 507 handwritten pages (OMR-NED, page level)",
+  "polish": "Polish scores, 112 pages (OMR-NED, page level)",
+  "collab": "CollabScore, 172 pages (OMR-NED, page level)",
   "imslp_piano": "IMSLP piano leaderboard, 32 pages (their OMR-NED)",
   "ser_dev": "OLiMPiC SER (paper metric), dev split = our 1,396 tuning lines, in percent",
   "olimpic_official": "Official OLiMPiC scanned test, 1,493 systems (their SER)"
@@ -95,8 +98,7 @@
      "text": "0.7378, n=198 pages, 1 run; ours, pooled + triplet repair, homr cutter; development result, not audited",
      "source": "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.triplet.vreset.pr/musicorpus-val.tuning.json",
      "like_for_like": true,
-     "ours": true,
-     "bold": true
+     "ours": true
     },
     "smb_pages": {
      "status": "number",
@@ -151,6 +153,46 @@
       }
      },
      "bold": true
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.7822,
+     "n": 170,
+     "text": "0.7822, n=170 pages, one part only (170 pages); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": false,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.7227,
+     "n": 507,
+     "text": "0.7227, n=507 pages, page-weighted mean of 0.7378 (n=198) and 0.7130 (n=309); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.3344,
+     "n": 112,
+     "text": "0.3344, n=112 pages, one part only (112 pages); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.8787,
+     "n": 172,
+     "text": "0.8787, n=172 pages, one part only (172 pages); pooled + triplet repair, avgB, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
     },
     "ser_dev": {
      "status": "not computed",
@@ -262,8 +304,7 @@
      "text": "0.7574, n=198 pages, 1 run; ours, full stack, mean of 3 starts, homr cutter; development result, not audited",
      "source": "data/eval/results/hero1.mix50.s<k>.avgB.pr/musicorpus-val.tuning.json",
      "like_for_like": true,
-     "ours": true,
-     "bold": true
+     "ours": true
     },
     "smb_pages": {
      "status": "number",
@@ -332,6 +373,46 @@
       }
      },
      "bold": true
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.813,
+     "n": 252,
+     "text": "0.8130, n=252 pages, page-weighted mean of 0.8546 (n=82) and 0.7929 (n=170); full stack, mean of 3 starts; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.743,
+     "n": 507,
+     "text": "0.7430, n=507 pages, page-weighted mean of 0.7574 (n=198) and 0.7338 (n=309); full stack, mean of 3 starts; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.3696,
+     "n": 112,
+     "text": "0.3696, n=112 pages, one part only (112 pages); full stack, mean of 3 starts; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.8861,
+     "n": 172,
+     "text": "0.8861, n=172 pages, one part only (172 pages); full stack, mean of 3 starts; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
     },
     "ser_dev": {
      "status": "not computed",
@@ -427,8 +508,7 @@
      "text": "0.7372, n=198 pages, 1 run; ours, pooled b16, homr cutter; development result, not audited",
      "source": "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.vreset.pr/musicorpus-val.tuning.json",
      "like_for_like": true,
-     "ours": true,
-     "bold": true
+     "ours": true
     },
     "smb_pages": {
      "status": "number",
@@ -468,6 +548,31 @@
        "label": "ours_pool"
       }
      },
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.8502,
+     "n": 82,
+     "text": "0.8502, n=82 pages, one part only (82 pages); dev part only, test part not run; development result, not audited",
+     "ours": true,
+     "like_for_like": false,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -570,8 +675,7 @@
      "text": "0.7493, n=198 pages, 1 run; ours, consensus of 3 starts (+rerank+reset), homr cutter; development result, not audited",
      "source": "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset.pr/musicorpus-val.tuning.json",
      "like_for_like": true,
-     "ours": true,
-     "bold": true
+     "ours": true
     },
     "smb_pages": {
      "status": "number",
@@ -626,6 +730,46 @@
       }
      },
      "bold": true
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.8103,
+     "n": 252,
+     "text": "0.8103, n=252 pages, page-weighted mean of 0.8506 (n=82) and 0.7909 (n=170); consensus of 3 starts, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.736,
+     "n": 507,
+     "text": "0.7360, n=507 pages, page-weighted mean of 0.7493 (n=198) and 0.7274 (n=309); consensus of 3 starts, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.3682,
+     "n": 112,
+     "text": "0.3682, n=112 pages, one part only (112 pages); consensus of 3 starts, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": true
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.8772,
+     "n": 172,
+     "text": "0.8772, n=172 pages, one part only (172 pages); consensus of 3 starts, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
     },
     "ser_dev": {
      "status": "number",
@@ -733,8 +877,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "pending",
@@ -788,6 +931,46 @@
        "ours": true
       }
      },
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.8106,
+     "n": 170,
+     "text": "0.8106, n=170 pages, one part only (170 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": false,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.7761,
+     "n": 309,
+     "text": "0.7761, n=309 pages, one part only (309 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": false,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.4555,
+     "n": 112,
+     "text": "0.4555, n=112 pages, one part only (112 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.8913,
+     "n": 172,
+     "text": "0.8913, n=172 pages, one part only (172 pages); single 96k greedy, start 0, 1 run; development result, not audited",
+     "ours": true,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
      "bold": false
     },
     "ser_dev": {
@@ -883,8 +1066,7 @@
      "text": "0.8229, n=198 pages, 1 run; our run, not audited",
      "source": "data/eval/results/homr-0.7.1/musicorpus-val.tuning.json",
      "like_for_like": true,
-     "ours": false,
-     "bold": false
+     "ours": false
     },
     "smb_pages": {
      "status": "number",
@@ -933,6 +1115,46 @@
        "like_for_like": true
       }
      },
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.2177,
+     "n": 252,
+     "text": "0.2177, n=252 pages, page-weighted mean of 0.2038 (n=82) and 0.2244 (n=170); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.8308,
+     "n": 507,
+     "text": "0.8308, n=507 pages, page-weighted mean of 0.8229 (n=198) and 0.8358 (n=309); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.5028,
+     "n": 112,
+     "text": "0.5028, n=112 pages, one part only (112 pages); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.5625,
+     "n": 172,
+     "text": "0.5625, n=172 pages, one part only (172 pages); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
      "bold": false
     },
     "ser_dev": {
@@ -1025,8 +1247,7 @@
      "text": "0.8617, n=198 pages, 1 run; our run, not audited",
      "source": "data/eval/results/copista-28m-1.3.4/musicorpus-val.tuning.json",
      "like_for_like": true,
-     "ours": false,
-     "bold": false
+     "ours": false
     },
     "smb_pages": {
      "status": "number",
@@ -1075,6 +1296,46 @@
        "like_for_like": true
       }
      },
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.091,
+     "n": 252,
+     "text": "0.0910, n=252 pages, page-weighted mean of 0.1001 (n=82) and 0.0866 (n=170); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.8655,
+     "n": 507,
+     "text": "0.8655, n=507 pages, page-weighted mean of 0.8617 (n=198) and 0.8679 (n=309); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.5599,
+     "n": 112,
+     "text": "0.5599, n=112 pages, one part only (112 pages); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.5129,
+     "n": 172,
+     "text": "0.5129, n=172 pages, one part only (172 pages); our run, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
      "bold": false
     },
     "ser_dev": {
@@ -1160,8 +1421,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -1195,6 +1455,26 @@
        "like_for_like": true
       }
      },
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1281,8 +1561,7 @@
      "value": 0.9757,
      "text": "0.9757, n=198 pages, 1 run; our run through the homr cutter, not audited",
      "source": "data/eval/results/zeus-olimpic-1.0.pr/musicorpus-val.tuning.json",
-     "like_for_like": true,
-     "bold": false
+     "like_for_like": true
     },
     "smb_pages": {
      "status": "number",
@@ -1333,6 +1612,46 @@
      },
      "bold": false
     },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.9443,
+     "n": 252,
+     "text": "0.9443, n=252 pages, page-weighted mean of 0.9427 (n=82) and 0.9450 (n=170); our run through the homr cutter, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "number",
+     "value": 0.976,
+     "n": 507,
+     "text": "0.9760, n=507 pages, page-weighted mean of 0.9757 (n=198) and 0.9762 (n=309); our run through the homr cutter, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "polish": {
+     "status": "number",
+     "value": 0.7341,
+     "n": 112,
+     "text": "0.7341, n=112 pages, one part only (112 pages); our run through the homr cutter, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "collab": {
+     "status": "number",
+     "value": 0.9595,
+     "n": 172,
+     "text": "0.9595, n=172 pages, one part only (172 pages); our run through the homr cutter, 1 run; our run, not audited",
+     "ours": false,
+     "like_for_like": true,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
     "ser_dev": {
      "status": "number",
      "value": 15.59,
@@ -1381,8 +1700,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -1396,6 +1714,26 @@
     "olimpic_all": {
      "status": "not scored: decode stopped at 1,166 of 1,396 lines (shared GPU too slow for the deadline)",
      "text": "not scored: decode stopped at 1,166 of 1,396 lines (shared GPU too slow for the deadline)",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1447,8 +1785,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -1462,6 +1799,26 @@
     "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1549,8 +1906,7 @@
      "value": 0.9912,
      "text": "0.9912, n=198 pages, 1 run; 173 of 198 pages gave no output, counted 1.0; manifest scorer, harness run pending; our run, not audited",
      "source": "docs/reviews/matrix_1201.md (worker matrix)",
-     "like_for_like": false,
-     "bold": false
+     "like_for_like": false
     },
     "smb_pages": {
      "status": "number",
@@ -1587,6 +1943,31 @@
        "like_for_like": true
       }
      },
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.7569,
+     "n": 82,
+     "text": "0.7569, n=82 pages, one part only (82 pages); dev part only, test part not run; our run, not audited",
+     "ours": false,
+     "like_for_like": false,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1675,8 +2056,7 @@
      "text": "0.9734, n=198 pages, 1 run; our run, 127 of 198 pages gave no output, counted 1.0, not audited",
      "source": "data/eval/results/audiveris-5.9.0/musicorpus-val.tuning.json",
      "like_for_like": true,
-     "ours": false,
-     "bold": false
+     "ours": false
     },
     "smb_pages": {
      "status": "number",
@@ -1713,6 +2093,31 @@
        "like_for_like": true
       }
      },
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "number",
+     "value": 0.7794,
+     "n": 82,
+     "text": "0.7794, n=82 pages, one part only (82 pages); dev part only, test part not run; our run, not audited",
+     "ours": false,
+     "like_for_like": false,
+     "source": "data/tmp_unseal1201/scores/<set>/<system>.json (worker unseal, manifest scorer, not a harness result file)",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1769,8 +2174,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -1784,6 +2188,26 @@
     "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1839,8 +2263,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -1854,6 +2277,26 @@
     "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1905,8 +2348,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -1920,6 +2362,26 @@
     "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -1971,8 +2433,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -1986,6 +2447,26 @@
     "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -2037,8 +2518,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -2052,6 +2532,26 @@
     "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -2099,8 +2599,7 @@
     },
     "musicorpus": {
      "status": "not run",
-     "text": "not run",
-     "bold": false
+     "text": "not run"
     },
     "smb_pages": {
      "status": "not run",
@@ -2114,6 +2613,26 @@
     "olimpic_all": {
      "status": "no public number",
      "text": "no public number",
+     "bold": false
+    },
+    "quartets_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "polish": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "collab": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     },
     "ser_dev": {
@@ -2154,7 +2673,22 @@
      "text": "no public number",
      "bold": false
     },
-    "musicorpus": {
+    "quartets_all": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "polish": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "collab": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
@@ -2178,6 +2712,10 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "musicorpus": {
+     "status": "not run",
+     "text": "not run"
     },
     "confirm": {
      "status": "not run",
@@ -2216,7 +2754,22 @@
      "text": "no public number",
      "bold": false
     },
-    "musicorpus": {
+    "quartets_all": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "musicorpus_all": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "polish": {
+     "status": "no public number",
+     "text": "no public number",
+     "bold": false
+    },
+    "collab": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
@@ -2240,6 +2793,10 @@
      "status": "no public number",
      "text": "no public number",
      "bold": false
+    },
+    "musicorpus": {
+     "status": "not run",
+     "text": "not run"
     },
     "confirm": {
      "status": "not run",
