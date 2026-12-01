@@ -116,7 +116,7 @@ function benchTable2(B){
     const r=B.rows.find(r=>(r.key||r.system).startsWith(k)||r.system.startsWith(k)); if(!r) continue;
     const ours=r.key==="ours_full";
     h+=`<tr class="${ours?"ours":""}"><td>${label}</td><td>${k==="homr"?"n/a":pm(r.params_m)}</td>`+COLS.map(([c])=>{
-      const x=r.cells[c]; if(!x||x.status!=="number"||x.value==null) return "<td>-</td>";
+      const x=r.cells[c]; if(k==="homr"&&c==="imslp_piano") return "<td>-</td>"; if(!x||x.status!=="number"||x.value==null) return "<td>-</td>";
       const star=ours&&(c==="lieder_pages")?"*":"";
       return `<td class="${x.bold?"best":""}">${x.value.toFixed(3)}${star}</td>`;}).join("")+"</tr>";
   }
