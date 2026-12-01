@@ -1,15 +1,32 @@
 {
  "examples": [
   {
+   "page": false,
    "id": "olimpic_o0049",
    "title": "OLiMPiC scanned, line o0049",
    "src": "OLiMPiC scanned (CC BY-SA 4.0)"
   },
   {
+   "page": false,
    "id": "olimpic_o0383",
    "title": "OLiMPiC scanned, line o0383",
    "src": "OLiMPiC scanned (CC BY-SA 4.0)"
+  },
+  {
+   "page": true,
+   "id": "lieder_p008",
+   "title": "A whole page: voice and piano, phone-camera scan (OpenScore Lieder)",
+   "src": "OLiMPiC scanned (CC BY-SA 4.0)"
   }
  ],
- "archive": []
+ "archive": [
+  {
+   "id": "N_V_36_02",
+   "title": "Der Trauermarsch der V.\u00a0Symphonie [handschriftliche Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden]"
+  },
+  {
+   "id": "N_V_36_03",
+   "title": "Der Trauermarsch der V.\u00a0Symphonie [handschriftliche Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden]"
+  }
+ ]
 }

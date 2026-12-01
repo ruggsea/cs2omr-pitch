@@ -58,3 +58,4 @@ table.bench tr.ours td{background:rgba(138,43,29,.08)}
 .reveal .corner{position:absolute;width:170px;right:-10px;bottom:-30px;mix-blend-mode:multiply;opacity:.55;filter:sepia(.55);-webkit-mask-image:radial-gradient(ellipse at center,#000 50%,transparent 98%);mask-image:radial-gradient(ellipse at center,#000 50%,transparent 98%);pointer-events:none}
 .reveal .slides section.title-slide{width:1400px;height:800px;display:flex!important;flex-direction:column;justify-content:center;align-items:center}
 .reveal .title-slide h1{text-shadow:0 0 18px var(--paper),0 0 8px var(--paper)}
+.pg{display:grid;grid-template-columns:1fr 1.25fr;gap:.8em;align-items:start}.pg .score img{max-height:520px;object-fit:contain;object-position:top}.pagegrid{max-width:1250px}@media (max-width:700px){.pg{grid-template-columns:1fr}}

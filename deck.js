@@ -41,7 +41,7 @@ function img(url,alt,fallback){
 }
 async function getJSON(u){ try{const r=await fetch(u,{cache:"no-cache"}); return r.ok?await r.json():null;}catch(e){return null;} }
 const fmt=(x)=> (typeof x==="number")? x.toFixed(4): (x??(STRICT?"":"pending"));
-const WHO={homr:["homr_0.7.1","homr"],ours:["ours_full_stack","ours"]};
+const WHO={homr:["homr_0.7.1","homr_0.7.1_whole_page","homr"],ours:["ours_full_stack","ours_homr_cutter_plus_our_reader","ours"]};
 function pick(n,who,keys){ if(!n) return null; for(const w of WHO[who]) if(n[w]) for(const k of keys) if(n[w][k]!=null) return n[w][k]; return null; }
 function errs(n){ const e=n&&(n["homr_0.7.1"]||{}).harness_result_file; if(!e||!e.errors) return ""; return Object.entries(e.errors).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>v+" "+k).join(", "); }
 
@@ -51,9 +51,10 @@ async function exampleSlides(examples){
     const base=`media/${ex.id}/`;
     if(STRICT && !(await has(base+"homr.svg") && await has(base+"ours.svg"))) continue;
     const nums=await getJSON(base+"numbers.json");
-    const hn=pick(nums,"homr",["omr_ned_line","omr_ned","ned"]), on=pick(nums,"ours",["omr_ned_line","omr_ned","ned"]);
+    const hn=pick(nums,"homr",["omr_ned_line","omr_ned_page","omr_ned","ned"]), on=pick(nums,"ours",["omr_ned_line","omr_ned_page","omr_ned","ned"]);
     const he=pick(nums,"homr",["edit_distance","edits","edit_count"]), oe=pick(nums,"ours",["edit_distance","edits","edit_count"]);
     const scan=()=>img(base+"scan.png","scan",ex.fallback);
+    const P=ex.page?" page":"";
     // BEFORE
     const s1=$(`<section><div class="eg-tag">Before: the best program until now (homr)</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">This is the scan. Now watch homr read it. Click the fragment to wipe the transcription in, then play it. It sounds wrong: wrong notes, missing voices. ${ex.src}.</aside></section>`);
     const st=s1.querySelector(".stack");
@@ -64,7 +65,7 @@ async function exampleSlides(examples){
     bar.append(playBtn(base+"homr.mp3","Play homr"));
     bar.append($(`<div class="num"><small>OMR-NED</small>${fmt(hn)}</div>`));
     if(he!=null) bar.append($(`<div class="num"><small>edits (this line)</small>${he}</div>`));
-    st.append(lab,h,bar);
+    if(ex.page){ st.className="stack pagegrid"; const g=$(`<div class="pg"></div>`); g.append(st.firstChild,h); st.prepend(g); st.append(bar); } else st.append(lab,h,bar);
     const er=errs(nums); if(er) bar.append($(`<div class="small" style="font-size:.5em;flex-basis:100%">homr errors: ${er}</div>`));
     out.push(s1);
     // AFTER
@@ -76,25 +77,24 @@ async function exampleSlides(examples){
     bar2.append(playBtn(base+"ours.mp3","Play cs2omr"),playBtn(base+"truth.mp3","Play the true score"));
     bar2.append($(`<div class="num"><small>homr</small>${fmt(hn)}</div>`),$(`<div class="num good"><small>cs2omr</small>${fmt(on)}</div>`));
     if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>edits homr / ours</small>${he} / ${oe}</div>`));
-    st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
-    st2.append($(`<div class="small" style="font-size:.5em">This line, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).</div>`));
+    if(ex.page){ st2.firstChild.remove(); const g=$(`<div class="pg"></div>`); g.append(scan(),o); st2.prepend(g); st2.append(bar2);} else st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
+    st2.append($(`<div class="small" style="font-size:.5em">This ${ex.page?'page':'line'}, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).</div>`));
     out.push(s2);
   }
   return out;
 }
 async function archiveSlides(items){
-  const intro=$(`<section><h2>Music nobody played for a long time</h2><p class="sub">Archives hold thousands of printed pages that no one can search, hear or study.</p><aside class="notes">Now the point of it. ARCHE, e-lautenwerk: pages in archives that only exist as images. With the model we take a page and we can play it.</aside></section>`);
+  const intro=$(`<section><h2>Music that only exists as a scan</h2><p class="sub">Archives hold thousands of manuscript pages that no one can search or hear.</p><aside class="notes">Now the point of it. ARCHE, e-lautenwerk: pages in archives that only exist as images. With the model we take a page and we can play it.</aside></section>`);
   const out=[intro];
   if(STRICT) items=items.filter(()=>true);
   if(!items.length && STRICT) return [];
   if(!items.length){ out.push($(`<section><h3>Archive pages</h3>${pend("archive worker has not delivered yet")}</section>`)); return out; }
   for(const it of items){
     const base=`media/archive/${it.id}/`; if(STRICT && !(await has(base+"ours.svg"))) continue; const src=await getJSON(base+"source.json");
-    const s=$(`<section><div class="eg-tag">${it.title||it.id}</div><div class="stack"></div><aside class="notes">A page from ${it.title||it.id}. Scan, then our transcription, then play it.</aside></section>`);
-    const st=s.querySelector(".stack"); st.append(img(base+"scan.png","archive scan"));
-    const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe"); st.append(o);
+    const s=$(`<section><div class="eg-tag">${it.title||it.id}</div><div class="stack pagegrid"></div><aside class="notes">A handwritten piano arrangement of Mahler, kept in the Gustav Mahler Archive (ARCHE). Scan on the left. Click: our transcription. Play it. Not checked note by note: bars are plausible, some rhythms are wrong.</aside></section>`);
+    const st=s.querySelector(".stack"); const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe"); const g=$(`<div class="pg"></div>`); g.append(img(base+"scan.jpg","archive scan"),o); st.append(g);
     const bar=$(`<div class="bar"></div>`); bar.append(playBtn(base+"ours.mp3","Play this page")); st.append(bar);
-    if(src) st.append($(`<div class="small" style="font-size:.45em">Source: <a href="${src.url||src.source_url||"#"}">${src.title||src.url||it.id}</a>. Licence: ${src.licence||src.license||"see CREDITS.md"}</div>`));
+    if(src) st.append($(`<div class="small" style="font-size:.45em">ARCHE, Gustav Mahler Archive: <a href="${src.page_url}">${src.source_title}</a>. Scan licence: ${src.licence_page_image}</div>`));
     out.push(s);
   }
   return out;

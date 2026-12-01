@@ -4,7 +4,8 @@ from pathlib import Path
 from PIL import Image
 SRC = Path("/data/nfs/ruggsea/historical-omr/docs/pitch_media")
 DST = Path(__file__).parent / "media"
-FALLBACK = {"o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
+ARCH_KEEP = ["N_V_36_02", "N_V_36_03"]  # the two pages the archive worker judged readable; the others are weak, one is a copyrighted print
+FALLBACK = {"lieder_p008": "A whole page: voice and piano, phone-camera scan (OpenScore Lieder)", "o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
 def png(src, dst):
     im = Image.open(src)
     if im.width > 1600: im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
@@ -15,7 +16,7 @@ def copy_dir(s, d):
         if not f.is_file(): continue
         t = d / f.name
         if t.exists() and t.stat().st_mtime >= f.stat().st_mtime: continue
-        if f.suffix.lower() == ".png": png(f, t)
+        if f.suffix.lower() in (".png", ".jpg"): png(f, t)
         else: shutil.copy2(f, t)
 if not SRC.exists(): sys.exit("pitch_media not there yet")
 examples, archive = [], []
@@ -26,9 +27,9 @@ for p in sorted(SRC.iterdir()):
     if p.name.startswith("_"): continue
     if p.name == "archive":
         for a in sorted(p.iterdir()):
-            if a.is_dir():
+            if a.is_dir() and a.name in ARCH_KEEP:
                 copy_dir(a, DST / "archive" / a.name)
-                try: title = json.load(open(a / "source.json")).get("title", a.name)
+                try: title = json.load(open(a / "source.json")).get("source_title", a.name)
                 except Exception: title = a.name
                 archive.append({"id": a.name, "title": title})
         continue
@@ -38,7 +39,8 @@ for p in sorted(SRC.iterdir()):
     copy_dir(p, DST / p.name)
     try: title = json.load(open(p / "numbers.json")).get("title") or "OLiMPiC scanned, line " + json.load(open(p / "numbers.json"))["line_id"]
     except Exception: title = None
-    examples.append({"id": p.name, "title": title or FALLBACK.get(p.name, p.name), "src": "OLiMPiC scanned (CC BY-SA 4.0)"})
+    examples.append({"page": p.name.startswith("lieder_"), "id": p.name, "title": title or FALLBACK.get(p.name, p.name), "src": "OLiMPiC scanned (CC BY-SA 4.0)"})
+examples.sort(key=lambda e: e["page"])
 man = {"examples": examples or None, "archive": archive}
 json.dump(man, open(DST / "manifest.json", "w"), indent=1)
 print(len(examples), "examples,", len(archive), "archive items")
