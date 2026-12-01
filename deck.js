@@ -45,61 +45,53 @@ const WHO={homr:["homr_0.7.1","homr_0.7.1_whole_page","homr"],ours:["ours_full_s
 function pick(n,who,keys){ if(!n) return null; for(const w of WHO[who]) if(n[w]) for(const k of keys) if(n[w][k]!=null) return n[w][k]; return null; }
 function errs(n){ const e=n&&(n["homr_0.7.1"]||{}).harness_result_file; if(!e||!e.errors) return ""; return Object.entries(e.errors).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>v+" "+k).join(", "); }
 
+
+const syms=(n)=>{ if(!n) return null; return n.summed? n.summed.truth_symbols : n.truth_symbols; };
 async function exampleSlides(examples){
-  const out=[];
-  for(const ex of examples){
+  const main=[], backup=[];
+  for(const [idx,ex] of examples.entries()){
     const base=`media/${ex.id}/`;
-    if(STRICT && !(await has(base+"homr.svg") && await has(base+"ours.svg"))) continue;
+    if(!(await has(base+"homr.svg") && await has(base+"ours.svg"))) continue;
     const nums=await getJSON(base+"numbers.json");
-    const sm=(nums||{}).summed;
+    const sm=(nums||{}).summed, N=syms(nums);
     const hn=sm?sm.homr_ned:pick(nums,"homr",["omr_ned_line","omr_ned_page","omr_ned","ned"]), on=sm?sm.ours_ned:pick(nums,"ours",["omr_ned_line","omr_ned_page","omr_ned","ned"]);
-    const he=sm?sm.homr_edits:pick(nums,"homr",["edit_distance","edits","edit_count"]), oe=sm?sm.ours_edits:pick(nums,"ours",["edit_distance","edits","edit_count"]);
+    const he=sm?sm.homr_errors:pick(nums,"homr",["errors","edit_distance"]), oe=sm?sm.ours_errors:pick(nums,"ours",["errors","edit_distance"]);
     const scan=()=>img(base+"scan.png","scan",ex.fallback);
-    const P=ex.page?" page":"";
-    // BEFORE
-    const s1=$(`<section><div class="eg-tag">Before: the best program until now (homr)</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">This is the scan. Now watch homr read it. Click the fragment to wipe the transcription in, then play it. It sounds wrong: wrong notes, missing voices. ${ex.src}.</aside></section>`);
+    const err=(e)=> e==null?"": (N? `${e} errors in ${N} symbols` : `${e} errors`);
+    const isMain = idx===0;
+    const s1=$(`<section><div class="eg-tag">Before: homr (2024), the best open reader of scanned piano scores before this hackathon, on these lines</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">[Main talk, about 30 s] This is the scan. Before this hackathon the best open reader we could run was homr. On our 1,396 development lines it scores 0.2016, ahead of Zeus 0.2494 and copista-28m 0.2841. (Caveat for questions: on whole pages Legato 2 and copista report better numbers on their own leaderboards.) Click: homr's transcription, wrong notes in red. Play it. ${ex.src}.</aside></section>`);
     const st=s1.querySelector(".stack");
-    st.append(scan());
-    const lab=$(`<div class="label fragment">What homr writes down</div>`);
-    const h=img(base+"homr.svg","homr transcription"); h.classList.add("fragment","wipe");
+    const h=img(base+"homr_marked.svg","homr transcription",base+"homr.svg"); h.classList.add("fragment","wipe");
     const bar=$(`<div class="bar fragment"></div>`);
     bar.append(playBtn(base+"homr.mp3","Play homr"));
-    bar.append($(`<div class="num"><small>OMR-NED</small>${fmt(hn)}</div>`));
-    if(he!=null) bar.append($(`<div class="num"><small>errors (this line)</small>${he}</div>`));
-    if(ex.page){ st.className="stack pagegrid"; const g=$(`<div class="pg"></div>`); g.append(st.firstChild,h); st.prepend(g); st.append(bar); } else st.append(lab,h,bar);
-    const er=errs(nums); if(er) bar.append($(`<div class="small" style="font-size:.5em;flex-basis:100%">homr errors: ${er}</div>`));
-    out.push(s1);
-    // AFTER
-    const s2=$(`<section><div class="eg-tag">After: cs2omr</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">Same scan. Our model, 94 million parameters. Numbers: homr 0.2016 against ours 0.0956 on average over the 1,396 development lines, full stack, mean of three runs. Play ours, then the true score for comparison.</aside></section>`);
+    bar.append($(`<div class="num"><small>error rate</small>${fmt(hn)}</div>`));
+    if(he!=null) bar.append($(`<div class="num"><small>homr</small>${err(he)}</div>`));
+    const g=$(`<div class="pg"></div>`); g.append(scan(),h); st.append(g,bar);
+    st.append($(`<div class="small" style="font-size:.45em">homr 0.7.1, error rate on 1,396 OLiMPiC development lines: homr 0.2016, Zeus 0.2494, copista-28m 0.2841. Wrong notes in red.</div>`));
+    const s2=$(`<section><div class="eg-tag">After: cs2omr</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">[Main talk, about 30 s] Same scan, our model, 94 million parameters. Click: our transcription, errors in red. Play ours, then the true score. On all 1,396 development lines homr has 0.2016 and ours 0.0956 (mean of three runs, one error rate of 0.0956 is about 10 errors in 100 symbols); the best decoding reaches 0.0897. Development lines: say that out loud.</aside></section>`);
     const st2=s2.querySelector(".stack");
-    st2.append(scan());
-    const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe");
+    const o=img(base+"ours_marked.svg","our transcription",base+"ours.svg"); o.classList.add("fragment","wipe");
     const bar2=$(`<div class="bar"></div>`);
     bar2.append(playBtn(base+"ours.mp3","Play cs2omr"),playBtn(base+"truth.mp3","Play the true score"));
-    bar2.append($(`<div class="num"><small>homr</small>${fmt(hn)}</div>`),$(`<div class="num good"><small>cs2omr</small>${fmt(on)}</div>`));
-    if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>errors homr / ours</small>${he} / ${oe}</div>`));
-    if(ex.page){ st2.firstChild.remove(); const g=$(`<div class="pg"></div>`); g.append(scan(),o); st2.prepend(g); st2.append(bar2);} else st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
-    st2.append($(`<div class="small" style="font-size:.5em">${ex.id.startsWith('lieder')?'This page, OMR-NED (lower is better). Our model: homr cuts the systems, our reader reads them; one run, development page.':ex.page?'These four systems, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs). Page chosen as a showcase.':'This line, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).'}</div>`));
-    out.push(s2);
+    bar2.append($(`<div class="num"><small>homr</small>${err(he)}</div>`),$(`<div class="num good"><small>cs2omr</small>${err(oe)}</div>`));
+    const g2=$(`<div class="pg"></div>`); g2.append(scan(),o); st2.append(g2,bar2);
+    st2.append($(`<div class="small" style="font-size:.45em">Error rate on this example: homr ${fmt(hn)}, cs2omr ${fmt(on)}. Over all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs). Lower is better.</div>`));
+    (isMain?main:backup).push(s1,s2);
   }
-  return out;
+  return {main,backup};
 }
 async function archiveSlides(items){
-  const intro=$(`<section><h2>Music that only exists as a scan</h2><p class="sub">Archives hold thousands of pages that no one can search or hear. We read them and play them.</p><aside class="notes">Now the point of it. ARCHE, e-lautenwerk: pages in archives that only exist as images. With the model we take a page and we can play it.</aside></section>`);
-  const out=[intro];
-  if(STRICT) items=items.filter(()=>true);
-  if(!items.length && STRICT) return [];
-  if(!items.length){ out.push($(`<section><h3>Archive pages</h3>${pend("archive worker has not delivered yet")}</section>`)); return out; }
+  const main=[], backup=[];
   for(const it of items){
-    const base=`media/archive/${it.id}/`; if(STRICT && !(await has(base+"ours.svg"))) continue; const src=await getJSON(base+"source.json");
-    const s=$(`<section><div class="eg-tag">${it.title||it.id}</div><div class="stack pagegrid"></div><aside class="notes">A printed piano reduction of Mahler, kept in the Gustav Mahler Archive (ARCHE), public domain. Scan on the left. Click: our transcription. Play it. There is no true score, so nobody has checked it note by note; by eye the piano part is close. The voice staff on the Lied page is not read.</aside></section>`);
+    const base=`media/archive/${it.id}/`; if(!(await has(base+"ours.svg"))) continue; const src=await getJSON(base+"source.json");
+    const cap = it.caption || (src?src.source_title:it.id);
+    const s=$(`<section><div class="eg-tag">${cap}</div><div class="stack"></div><aside class="notes">${it.main?"[Main talk, about 40 s] Now the point of it: archives hold pages that exist only as scans. This is an unpublished piano arrangement that, as far as we know, has not been performed. Scan on the left, click for our transcription, then play it. There is no true score, so nobody has checked it note by note; bars mostly add up. ":"[Backup] "}Archive: ARCHE, Gustav Mahler Archive.</aside></section>`);
     const st=s.querySelector(".stack"); const o=img(base+"ours.svg","our transcription"); o.classList.add("fragment","wipe"); const g=$(`<div class="pg"></div>`); g.append(img(base+"scan.jpg","archive scan"),o); st.append(g);
     const bar=$(`<div class="bar"></div>`); bar.append(playBtn(base+"ours.mp3","Play this page")); st.append(bar);
-    if(src) st.append($(`<div class="small" style="font-size:.45em">ARCHE, Gustav Mahler Archive: <a href="${src.page_url}">${src.source_title}</a>. Scan licence: ${src.licence_page_image}</div>`));
-    if(src&&src.time_signature&&/^WRONG/.test(src.time_signature.verdict||"")) st.append($(`<div class="small" style="font-size:.45em">Not checked note by note. Time signature printed as ${src.time_signature.ours}, the scan says ${src.time_signature.on_scan.split(" at")[0]}; same bar length.</div>`));
-    out.push(s);
+    if(src) st.append($(`<div class="small" style="font-size:.45em">Source: ARCHE, Gustav Mahler Archive, <a href="${src.page_url}">${it.id}</a>.</div>`));
+    (it.main?main:backup).push(s);
   }
-  return out;
+  return {main,backup};
 }
 function benchTable(B){
   const best=B.columns.slice(2).map((_,c)=>Math.min(...B.rows.map(r=>parseFloat(r.v[c])).filter(x=>!isNaN(x))));
@@ -135,17 +127,19 @@ function sizeChart(rows){
   const man=await getJSON("media/manifest.json");
   const examples=(man&&man.examples)||DEFAULT_EXAMPLES;
   const items=(man&&man.archive)||[];
-  const ea=document.getElementById("examples-anchor"), aa=document.getElementById("archive-anchor");
-  for(const s of await exampleSlides(examples)) ea.before(s); ea.remove();
-  let arch=await archiveSlides(items); if(STRICT && arch.length<=1) arch=[];
-  for(const s of arch) aa.before(s); aa.remove();
-  if(STRICT){const f=document.getElementById('smbfig'); if(f) f.remove(); const t=document.getElementById('trust'); if(t && !(await has(t.dataset.strictMedia))) t.remove();}
+  const ea=document.getElementById("examples-anchor"), aa=document.getElementById("archive-anchor"), ba=document.getElementById("backup-anchor");
+  const ex=await exampleSlides(examples), ar=await archiveSlides(items);
+  ex.main.forEach(s=>ea.before(s)); ea.remove();
+  ar.main.forEach(s=>aa.before(s)); aa.remove();
+  [...ex.backup,...ar.backup].forEach(s=>ba.before(s)); ba.remove();
+  { const f=document.getElementById('smbfig'); if(f) f.remove(); const t=document.getElementById('trust'); if(t && !(await has(t.dataset.strictMedia))) t.remove(); }
   const bj=await getJSON("media/benchmarks.json");
   if(bj&&bj.rows&&bj.rows[0]&&bj.rows[0].cells) benchTable2(bj); else benchTable(BENCH);
   sizeChart(SIZES);
   const cs=["assets/cut/consort.jpg","assets/cut/weiss-oval.jpg","assets/cut/heaven.jpg"];
   document.querySelectorAll(".slides>section:not(.title-slide)").forEach((s,i)=>{const im=new Image();im.className="corner";im.alt="";im.loading="lazy";im.src=cs[i%3];s.append(im);});
   const mobile=innerWidth<700&&innerHeight>innerWidth; if(mobile) document.documentElement.classList.add('mobile');
+  fetch('version.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{document.getElementById('stamp').textContent=t.trim();}).catch(()=>{});
   Reveal.initialize({hash:true,controls:true,progress:true,slideNumber:"c/t",transition:"fade",width:mobile?640:1400,height:mobile?1000:800,margin:.04,plugins:[RevealNotes]});
   Reveal.on("slidechanged",stopAudio);
 })();

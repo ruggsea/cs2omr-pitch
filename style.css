@@ -70,3 +70,9 @@ table.bench tr.ours td{background:rgba(138,43,29,.08)}
 .mobile .pg{grid-template-columns:1fr}
 .mobile .srow{grid-template-columns:7em 1fr 3.5em}
 .mobile .reveal .small{font-size:.6em}
+
+#stamp{position:fixed;left:8px;bottom:4px;font:11px/1 monospace;color:#6b5a3a;opacity:.7;z-index:50}
+.pg .score img{max-height:480px;width:100%;object-fit:contain;object-position:center}
+.stack{max-width:1300px}
+.pg{grid-template-columns:1fr 1.6fr}
+.eg-tag{font-size:.45em}

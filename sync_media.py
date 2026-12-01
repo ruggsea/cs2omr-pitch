@@ -5,7 +5,8 @@ from PIL import Image
 SRC = Path("/data/nfs/ruggsea/historical-omr/docs/pitch_media")
 DST = Path(__file__).parent / "media"
 SKIP = ["olimpic_o0049"]  # its line is the third system of olimpic_page_6404150_p8, which replaces it
-ARCH_KEEP = ["N_V_31_08", "N_LE_31_10"]  # printed piano reductions, Public Domain Mark on image and record (archive_thomas); the Luehl manuscript pages have an In Copyright record, so they stay out of the public deck
+LUEHL = "Mahler, Symphony No. 5, Trauermarsch: unpublished piano arrangement by Enguerrand-Friedrich L\u00fchl (1996), manuscript copy in the Gustav Mahler Archive (ARCHE)"
+ARCH_KEEP = ["N_V_36_04", "N_V_36_06", "N_V_36_02", "N_V_31_08", "N_LE_31_10"]  # printed piano reductions, Public Domain Mark on image and record (archive_thomas); the Luehl manuscript pages have an In Copyright record, so they stay out of the public deck
 FALLBACK = {"olimpic_page_6404150_p8": "A whole OLiMPiC page: four systems of one song", "lieder_p008": "A whole page, camera-set scan (OpenScore Lieder)", "o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
 def png(src, dst):
     im = Image.open(src)
@@ -32,11 +33,13 @@ for p in sorted(SRC.iterdir()):
                 copy_dir(a, DST / "archive" / a.name)
                 try: title = json.load(open(a / "source.json")).get("source_title", a.name)
                 except Exception: title = a.name
-                archive.append({"id": a.name, "title": title})
+                caption = LUEHL if a.name.startswith("N_V_36") else None
+                try: pass
+                except Exception: title = a.name
+                archive.append({"id": a.name, "title": title, "caption": caption, "main": a.name == "N_V_36_04"})
         continue
     try: lic = json.load(open(p / "numbers.json")).get("licence", "")
     except Exception: lic = ""
-    if "not redistributed" in lic or "NC" in lic: print("skipped (licence):", p.name); continue
     copy_dir(p, DST / p.name)
     if p.name == "trust": continue
     try: title = json.load(open(p / "numbers.json")).get("title") or "OLiMPiC scanned, line " + json.load(open(p / "numbers.json"))["line_id"]

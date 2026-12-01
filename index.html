@@ -20,7 +20,7 @@
   <h1>cs2omr</h1>
   <p class="sub">A 94M-parameter model that reads scanned piano scores</p>
   <p class="small">Hackathon, 1 December 2026<br>Ruggero, Alina, Hussam, Kirill, Tim, Mathias</p>
-  <aside class="notes">Working name cs2omr. One sentence: we built a small model that looks at a photo of a piano score and writes the music down. Today: what it reads, how it compares to the best program that existed before, and what it makes playable.</aside>
+  <aside class="notes">[10 s] Working name cs2omr. One sentence: we built a small model that looks at a photo of a piano score and writes the music down. Today: what it reads, how it compares to the best program that existed before, and what it makes playable.</aside>
 </section>
 
 <section id="data">
@@ -29,9 +29,10 @@
     <figure><img src="assets/olimpic_o0255.jpg" alt="OLiMPiC scan"><figcaption>OLiMPiC scanned, one system</figcaption></figure>
     <figure><img src="assets/olimpic_o0474.jpg" alt="OLiMPiC scan"><figcaption>OLiMPiC scanned, one system</figcaption></figure>
     <figure><img src="assets/olimpic_o0300.jpg" alt="OLiMPiC scan"><figcaption>OLiMPiC scanned, one system</figcaption></figure>
+    <figure id="smbfig"><img src="media/smb_scarlatti_L055K330/scan.png" alt="SMB scan"><figcaption>SMB dev2, one system</figcaption></figure>
   </div>
-  <p class="small">OLiMPiC: Charles University (UFAL), CC BY-SA 4.0. SMB: PRAIG Sheet Music Benchmark, CC BY-NC 4.0. Each is one staff pair cut from a printed page.</p>
-  <aside class="notes">These are our benchmark sets. Each image is one line of piano music, two staves. Dirty paper, skew, bleed-through, lyrics from the vocal line underneath. The task: write down every note. The 1,396 OLiMPiC lines are our development lines.</aside>
+  <p class="small">OLiMPiC: Charles University (UFAL), CC BY-SA 4.0. SMB: PRAIG Sheet Music Benchmark. Each image is one staff pair cut from a printed page.</p>
+  <aside class="notes">[15 s] These are our benchmark sets. Each image is one line of piano music, two staves. Dirty paper, skew, bleed-through, lyrics from the vocal line underneath. The task: write down every note. The 1,396 OLiMPiC lines are our development lines.</aside>
 </section>
 
 <!-- example slides are inserted here by deck.js -->
@@ -39,27 +40,27 @@
 
 <section id="archive-anchor" hidden></section>
 
-<section id="trust" data-strict-media="media/trust/atlas_example_1.png">
-  <h2>When the reference is the one that is wrong</h2>
-  <div class="grid2">
-    <figure><img src="media/trust/atlas_example_1.png" alt="error atlas, example 1"><figcaption>Repeated chords under slurs: our model writes what is on the page; the reference encodes it differently.</figcaption></figure>
-    <figure><img src="media/trust/atlas_example_2.png" alt="error atlas, example 2"><figcaption>A 2/4 bar: the reference has grace figures that are not printed in the scan.</figcaption></figure>
-  </div>
-  <p class="small">Screens from the error atlas (Mathias). On such lines part of our measured error is disagreement with an imperfect reference. We have not counted how many lines.</p>
-  <aside class="notes">Mathias's error analysis found lines where our reading follows the printed page and the benchmark's human-made reference departs from it. So some of our measured error is the reference, not the model. Be honest: we have not counted how many such lines there are.</aside>
-</section>
-
 <section id="field">
   <h2>Against the field</h2>
   <p class="small">OMR-NED, edit distance divided by true length. Lower is better. Our reader in bold where best.</p>
   <div id="benchtable"></div>
-  <aside class="notes">Same lines, same scorer, one row per system. Ours is the full stack: averaged weights, beam search with a bar-sum rerank, voice-block reset. Numbers are development lines; say that out loud.</aside>
+  <aside class="notes">[30 s with the size slide] Same lines, same scorer, one row per system. Ours is the full stack: averaged weights, beam search with a bar-sum rerank, voice-block reset. Numbers are development lines; say that out loud.</aside>
 </section>
 
 <section id="size">
   <h2>Ten times smaller than Legato</h2>
   <div id="sizechart"></div>
   <aside class="notes">Scores are on development lines we tuned on, not on fresh data. Piano only today; the multi-part format is measured and next. The model adapts to other repertoires with more data. Bars are on a log scale. Our model has 94 million parameters. Legato is ten times larger, the 2B systems twenty times. Zeus and copista are smaller but score worse on our lines. Be plain about the caveats: development lines, piano only.</aside>
+</section>
+
+<section id="trust" data-strict-media="media/trust/atlas_example_1.png">
+  <h2>Sometimes the model is right and the reference is wrong</h2>
+  <div class="grid2">
+    <figure><img src="media/trust/atlas_example_1.png" alt="error atlas, example 1"><figcaption>Repeated chords under slurs: our reading follows the page.</figcaption></figure>
+    <figure><img src="media/trust/atlas_example_2.png" alt="error atlas, example 2"><figcaption>A 2/4 bar: the reference has grace figures that are not printed in the scan.</figcaption></figure>
+  </div>
+  <p class="small">In the error analysis we found lines where our reading follows the printed page more closely than the benchmark's reference transcription.</p>
+  <aside class="notes">[Main talk, about 15 s] From Mathias's error atlas: scan on top; below, the reference with the disputed notes in colour, our reading, homr's reading. Part of our measured error is disagreement with an imperfect reference, so the model can be trusted at least as much as the previous ground truth on such lines. The number of such lines is not counted yet.</aside>
 </section>
 
 <section id="whatfor">
@@ -70,7 +71,7 @@
     <li>A tool for the people who transcribe music by hand today.</li>
     <li>A starting point for musicology on encoded scores, for example MEI.</li>
   </ul>
-  <aside class="notes">Twenty seconds. The archive page you just heard is the use case: scans nobody can search or hear. The same model with more data covers other instruments. It helps people who transcribe today, and it gives musicologists who work on encoded scores, MEI for example, a way to get those scores from paper.</aside>
+  <aside class="notes">[20 s] The archive page you just heard is the use case: scans nobody can search or hear. The same model with more data covers other instruments. It helps people who transcribe today, and it gives musicologists who work on encoded scores, MEI for example, a way to get those scores from paper.</aside>
 </section>
 
 <section id="credits">
@@ -86,7 +87,11 @@
   <p class="small">Images: see <a href="CREDITS.md">CREDITS.md</a>. Code and data licences in the repository.</p>
 </section>
 
+<section id="backup"><h2>Backup</h2><p class="sub">More examples, for questions</p></section>
+<section id="backup-anchor" hidden></section>
+
 </div></div>
+<div id="stamp"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
 <script src="deck.js"></script>

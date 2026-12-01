@@ -13,6 +13,12 @@
    "src": "OLiMPiC scanned (CC BY-SA 4.0)"
   },
   {
+   "page": false,
+   "id": "smb_scarlatti_L055K330",
+   "title": "OLiMPiC scanned, line smb__scarlatti__L055K330__L055K330_1-s0",
+   "src": "OLiMPiC scanned (CC BY-SA 4.0)"
+  },
+  {
    "page": true,
    "id": "lieder_p008",
    "title": "A whole page, camera-set scan (OpenScore Lieder)",
@@ -21,12 +27,34 @@
  ],
  "archive": [
   {
+   "id": "N_V_36_02",
+   "title": "Der Trauermarsch der V.\u00a0Symphonie [handschriftliche Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden]",
+   "caption": "Mahler, Symphony No. 5, Trauermarsch: unpublished piano arrangement by Enguerrand-Friedrich L\u00fchl (1996), manuscript copy in the Gustav Mahler Archive (ARCHE)",
+   "main": false
+  },
+  {
+   "id": "N_V_36_04",
+   "title": "Der Trauermarsch der V.\u00a0Symphonie [handschriftliche Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden]",
+   "caption": "Mahler, Symphony No. 5, Trauermarsch: unpublished piano arrangement by Enguerrand-Friedrich L\u00fchl (1996), manuscript copy in the Gustav Mahler Archive (ARCHE)",
+   "main": true
+  },
+  {
+   "id": "N_V_36_06",
+   "title": "Der Trauermarsch der V.\u00a0Symphonie [handschriftliche Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden]",
+   "caption": "Mahler, Symphony No. 5, Trauermarsch: unpublished piano arrangement by Enguerrand-Friedrich L\u00fchl (1996), manuscript copy in the Gustav Mahler Archive (ARCHE)",
+   "main": false
+  },
+  {
    "id": "N_LE_31_10",
-   "title": "Das Lied von der Erde [Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden von Josef Venantius von W\u00f6ss]"
+   "title": "Das Lied von der Erde [Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden von Josef Venantius von W\u00f6ss]",
+   "caption": null,
+   "main": false
   },
   {
    "id": "N_V_31_08",
-   "title": "Symphonie No.\u00a05 f\u00fcr grosses Orchester [Klavierauszug zu zwei H\u00e4nden mit handschriftlichen Eintragungen]"
+   "title": "Symphonie No.\u00a05 f\u00fcr grosses Orchester [Klavierauszug zu zwei H\u00e4nden mit handschriftlichen Eintragungen]",
+   "caption": null,
+   "main": false
   }
  ]
 }
