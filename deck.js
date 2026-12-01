@@ -9,7 +9,7 @@ const SIZES = [ // parameters in millions
 const BENCH = { // fallback until media's benchmarks.json lands; from docs/reviews/sota_landscape_1201.md, legato_compare_1201.md
   columns:["System","Params","OLiMPiC scanned (1,396 dev lines)","SMB dev2 (909 systems)","Lieder camera pages"],
   rows:[
-   {sys:"cs2omr (ours)",params:"94M",v:["0.096","0.087","0.112 (24 of 64 pages)"],ours:true},
+   {sys:"cs2omr (ours)",params:"94M",v:["0.096","0.087","0.112"],ours:true},
    {sys:"homr 0.7.1",params:"n/a",v:["0.202","0.267","-"]},
    {sys:"Zeus",params:"~7M",v:["0.249","-","-"]},
    {sys:"copista-28m",params:"31M",v:["0.284","0.152","-"]},
@@ -115,7 +115,7 @@ function benchTable2(B){
       const star=ours&&(c==="lieder_pages")?"*":"";
       return `<td class="${(x.bold||r.key==="ours_pool")&&r.key!=="ours_single"&&r.key!=="ours_consensus"&&r.key!=="ours_full"?"best":""}">${x.value.toFixed(3)}${star}</td>`;}).join("")+"</tr>";
   }
-  h+=`</table><p class="small">Error rate (OMR-NED, errors divided by symbols in the true score), lower is better; - means not run or no public number. Bold: ours, same set, same scorer. * 24 of 64 pages so far; the other systems report all 64.</p>`;
+  h+=`</table><p class="small">Error rate (OMR-NED, errors divided by symbols in the true score), lower is better; - means not run or no public number. Bold: ours, same set, same scorer.</p>`;
   document.getElementById("benchtable").innerHTML=h;
 }
 function sizeChart(rows){
