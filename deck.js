@@ -139,7 +139,7 @@ function sizeChart(rows){
   for(const s of await exampleSlides(examples)) ea.before(s); ea.remove();
   let arch=await archiveSlides(items); if(STRICT && arch.length<=1) arch=[];
   for(const s of arch) aa.before(s); aa.remove();
-  if(STRICT){const f=document.getElementById('smbfig'); if(f) f.remove();}
+  if(STRICT){const f=document.getElementById('smbfig'); if(f) f.remove(); const t=document.getElementById('trust'); if(t && !(await has(t.dataset.strictMedia))) t.remove();}
   const bj=await getJSON("media/benchmarks.json");
   if(bj&&bj.rows&&bj.rows[0]&&bj.rows[0].cells) benchTable2(bj); else benchTable(BENCH);
   sizeChart(SIZES);

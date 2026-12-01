@@ -38,6 +38,7 @@ for p in sorted(SRC.iterdir()):
     except Exception: lic = ""
     if "not redistributed" in lic or "NC" in lic: print("skipped (licence):", p.name); continue
     copy_dir(p, DST / p.name)
+    if p.name == "trust": continue
     try: title = json.load(open(p / "numbers.json")).get("title") or "OLiMPiC scanned, line " + json.load(open(p / "numbers.json"))["line_id"]
     except Exception: title = None
     examples.append({"page": p.name.startswith(("lieder_", "olimpic_page")), "id": p.name, "title": title or FALLBACK.get(p.name, p.name), "src": "OLiMPiC scanned (CC BY-SA 4.0)"})
