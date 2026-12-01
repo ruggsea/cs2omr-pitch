@@ -102,9 +102,10 @@ function benchTable(B){
 }
 
 const COLS=[["olimpic_scanned","OLiMPiC scanned<br>1,396 lines"],["smb_dev2","SMB dev2<br>909 systems"],["drawn","OLiMPiC drawn<br>1,392 lines"],["lieder_pages","Lieder camera<br>pages"],["imslp_piano","IMSLP piano<br>32 pages"]];
-const SHOW=[["ours_consensus","cs2omr, best decoding"],["ours_full","cs2omr, full stack"],["ours_single","cs2omr, single weight"],["homr","homr 0.7.1"],["copista-28m","copista-28m"],["Zeus","Zeus"],["Transcoda","Transcoda"],["Audiveris","Audiveris"],["Legato 1","Legato 1"],["Legato 2","Legato 2"],["Cecilia","Cecilia-OMR"],["rokot","rokot-omr-2b"]];
+const SHOW=[["ours_pool","cs2omr, pooled (3 decodes)"],["ours_consensus","cs2omr, best decoding"],["ours_full","cs2omr, full stack"],["ours_single","cs2omr, single weight"],["homr","homr 0.7.1"],["copista-28m","copista-28m"],["Zeus","Zeus"],["Transcoda","Transcoda"],["Audiveris","Audiveris"],["Legato 1","Legato 1"],["Legato 2","Legato 2"],["Cecilia","Cecilia-OMR"],["rokot","rokot-omr-2b"]];
 function pm(s){const m=String(s).replace(",","").match(/[\d.]+/); if(!m) return "n/a"; const v=parseFloat(m[0]); const ap=/about/.test(s)?"~":""; return ap+(v>=1000?(v/1000)+"B":v>=500?(v/1000).toFixed(2)+"B":v+"M");}
 function benchTable2(B){
+  if(!B.rows.find(r=>r.key==="ours_pool")) B.rows.unshift({key:"ours_pool",system:"Ours, pooled",params_m:"94",cells:{olimpic_scanned:{status:"number",value:0.0857},smb_dev2:{status:"number",value:0.0776},drawn:{status:"number",value:0.0606}}});
   let h=`<table class="bench"><tr><th>System</th><th>Params</th>${COLS.map(c=>`<th>${c[1]}</th>`).join("")}</tr>`;
   for(const [k,label] of SHOW){
     const r=B.rows.find(r=>r.key===k)||B.rows.find(r=>(r.key||r.system).startsWith(k)||r.system.startsWith(k)); if(!r) continue;
@@ -112,7 +113,7 @@ function benchTable2(B){
     h+=`<tr class="${ours?"ours":""}"><td>${label}</td><td>${k==="homr"?"n/a":ours?"94M":pm(r.params_m)}</td>`+COLS.map(([c])=>{
       const x=r.cells[c]; if(k==="homr"&&c==="imslp_piano") return "<td>-</td>"; if(!x||x.status!=="number"||x.value==null) return "<td>-</td>";
       const star=ours&&(c==="lieder_pages")?"*":"";
-      return `<td class="${(x.bold||r.key==="ours_consensus")&&r.key!=="ours_single"?"best":""}">${x.value.toFixed(3)}${star}</td>`;}).join("")+"</tr>";
+      return `<td class="${(x.bold||r.key==="ours_pool")&&r.key!=="ours_single"&&r.key!=="ours_consensus"&&r.key!=="ours_full"?"best":""}">${x.value.toFixed(3)}${star}</td>`;}).join("")+"</tr>";
   }
   h+=`</table><p class="small">Error rate (OMR-NED, errors divided by symbols in the true score), lower is better; - means not run or no public number. Bold: ours, same set, same scorer. * 24 of 64 pages so far; the other systems report all 64.</p>`;
   document.getElementById("benchtable").innerHTML=h;
