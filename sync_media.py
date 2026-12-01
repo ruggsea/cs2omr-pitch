@@ -23,6 +23,7 @@ for p in sorted(SRC.iterdir()):
     if p.is_file():
         if p.name in ("benchmarks.json", "benchmarks.md"): shutil.copy2(p, DST / p.name)
         continue
+    if p.name.startswith("_"): continue
     if p.name == "archive":
         for a in sorted(p.iterdir()):
             if a.is_dir():
@@ -31,8 +32,11 @@ for p in sorted(SRC.iterdir()):
                 except Exception: title = a.name
                 archive.append({"id": a.name, "title": title})
         continue
+    try: lic = json.load(open(p / "numbers.json")).get("licence", "")
+    except Exception: lic = ""
+    if "not redistributed" in lic or "NC" in lic: print("skipped (licence):", p.name); continue
     copy_dir(p, DST / p.name)
-    try: title = json.load(open(p / "numbers.json")).get("title")
+    try: title = json.load(open(p / "numbers.json")).get("title") or "OLiMPiC scanned, line " + json.load(open(p / "numbers.json"))["line_id"]
     except Exception: title = None
     examples.append({"id": p.name, "title": title or FALLBACK.get(p.name, p.name), "src": "OLiMPiC scanned (CC BY-SA 4.0)"})
 man = {"examples": examples or None, "archive": archive}

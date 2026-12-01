@@ -41,7 +41,9 @@ function img(url,alt,fallback){
 }
 async function getJSON(u){ try{const r=await fetch(u,{cache:"no-cache"}); return r.ok?await r.json():null;}catch(e){return null;} }
 const fmt=(x)=> (typeof x==="number")? x.toFixed(4): (x??(STRICT?"":"pending"));
-function pick(n,who,keys){ if(!n||!n[who]) return null; for(const k of keys) if(n[who][k]!=null) return n[who][k]; return null; }
+const WHO={homr:["homr_0.7.1","homr"],ours:["ours_full_stack","ours"]};
+function pick(n,who,keys){ if(!n) return null; for(const w of WHO[who]) if(n[w]) for(const k of keys) if(n[w][k]!=null) return n[w][k]; return null; }
+function errs(n){ const e=n&&(n["homr_0.7.1"]||{}).harness_result_file; if(!e||!e.errors) return ""; return Object.entries(e.errors).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>v+" "+k).join(", "); }
 
 async function exampleSlides(examples){
   const out=[];
@@ -49,8 +51,8 @@ async function exampleSlides(examples){
     const base=`media/${ex.id}/`;
     if(STRICT && !(await has(base+"homr.svg") && await has(base+"ours.svg"))) continue;
     const nums=await getJSON(base+"numbers.json");
-    const hn=pick(nums,"homr",["omr_ned","ned"]), on=pick(nums,"ours",["omr_ned","ned"]);
-    const he=pick(nums,"homr",["edits","edit_count","errors"]), oe=pick(nums,"ours",["edits","edit_count","errors"]);
+    const hn=pick(nums,"homr",["omr_ned_line","omr_ned","ned"]), on=pick(nums,"ours",["omr_ned_line","omr_ned","ned"]);
+    const he=pick(nums,"homr",["edit_distance","edits","edit_count"]), oe=pick(nums,"ours",["edit_distance","edits","edit_count"]);
     const scan=()=>img(base+"scan.png","scan",ex.fallback);
     // BEFORE
     const s1=$(`<section><div class="eg-tag">Before: the best program until now (homr)</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">This is the scan. Now watch homr read it. Click the fragment to wipe the transcription in, then play it. It sounds wrong: wrong notes, missing voices. ${ex.src}.</aside></section>`);
@@ -61,8 +63,10 @@ async function exampleSlides(examples){
     const bar=$(`<div class="bar fragment"></div>`);
     bar.append(playBtn(base+"homr.mp3","Play homr"));
     bar.append($(`<div class="num"><small>OMR-NED</small>${fmt(hn)}</div>`));
-    if(he!=null) bar.append($(`<div class="num"><small>edits</small>${he}</div>`));
-    st.append(lab,h,bar); out.push(s1);
+    if(he!=null) bar.append($(`<div class="num"><small>edits (this line)</small>${he}</div>`));
+    st.append(lab,h,bar);
+    const er=errs(nums); if(er) bar.append($(`<div class="small" style="font-size:.5em;flex-basis:100%">homr errors: ${er}</div>`));
+    out.push(s1);
     // AFTER
     const s2=$(`<section><div class="eg-tag">After: cs2omr</div><h3>${ex.title}</h3><div class="stack"></div><aside class="notes">Same scan. Our model, 94 million parameters. Numbers: homr 0.2016 against ours 0.0956 on average over the 1,396 development lines, full stack, mean of three runs. Play ours, then the true score for comparison.</aside></section>`);
     const st2=s2.querySelector(".stack");
@@ -73,7 +77,7 @@ async function exampleSlides(examples){
     bar2.append($(`<div class="num"><small>homr</small>${fmt(hn)}</div>`),$(`<div class="num good"><small>cs2omr</small>${fmt(on)}</div>`));
     if(he!=null&&oe!=null) bar2.append($(`<div class="num"><small>edits homr / ours</small>${he} / ${oe}</div>`));
     st2.append($(`<div class="label">What cs2omr writes down</div>`),o,bar2);
-    st2.append($(`<div class="small" style="font-size:.5em">All lines: homr 0.2016 vs cs2omr 0.0956 (mean of 3 runs, 1,396 development lines, lower is better).</div>`));
+    st2.append($(`<div class="small" style="font-size:.5em">This line, OMR-NED (lower is better). Across all 1,396 development lines: homr 0.2016, cs2omr 0.0956 (mean of 3 runs).</div>`));
     out.push(s2);
   }
   return out;
