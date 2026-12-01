@@ -1,0 +1,33 @@
+{
+ "item": "N_V_31_08",
+ "archive": "ARCHE (Austrian Centre for Digital Humanities), Gustav Mahler Archive of the Internationale Gustav Mahler Gesellschaft, collection https://arche.acdh.oeaw.ac.at/browser/metadata/937837",
+ "page_url": "https://arche.acdh.oeaw.ac.at/api/973271",
+ "page_handle": [
+  "https://hdl.handle.net/21.11115/0000-0014-0F95-2"
+ ],
+ "source_title": "Symphonie No. 5 für grosses Orchester [Klavierauszug zu zwei Händen mit handschriftlichen Eintragungen]",
+ "source_record_url": "https://arche.acdh.oeaw.ac.at/api/973263",
+ "source_handle": [
+  "https://hdl.handle.net/21.11115/0000-0014-0F93-4"
+ ],
+ "archive_description_de": "Werktitel: Symphonie Nr. 5 für Orchester (1901–1903, rev. 1904, 1905, 1911) GMW 44. Format: Original. Kategorie: Druckerzeugnis mit handschriftlichen Eintragungen. Bewahrungsort: Internationale Gustav Mahler Gesellschaft. Personen/Institutionen: Bearbeitung: Otto Singer, Eintragungen: Erwin Ratz.  Leipzig: C. F. Peters. Seiten: 76. Kommentar: Klavierauszug zu zwei Händen, eingerichtet von Otto Singer; C. F. Peters (Plattennummer 10264); auf dem Innentitel Vermerk mit Bleistift „Erwin Ratz“; Eintragungen von Erwin Ratz mit Blei- und Rotstift.",
+ "library_url": [
+  "https://www.gustav-mahler.org/archiv/musikalische_quellen_n/N_V_31.pdf",
+  "https://www.gustav-mahler.org/libraryid/11868"
+ ],
+ "licence_page_image": "Public Domain Mark 1.0",
+ "licence_source_record": "Public Domain Mark 1.0",
+ "access": "public",
+ "model_run_by": "Thomas Klebel (tklebel), 2026-12-01; hero1.mix50.s0.avgB, beam 8 bar-sum rerank, whole-page MusicXML from /data/nfs/datasets/historical-omr/shared/tklebel/arche_mahler_1201/piano_sets/out/hero1.mix50.s0.avgB.beam8rerank.pianocrop/",
+ "post_processing": "Tim voice-block reset, Verovio, ops/demo_play.py; mp3 = first 40 s with a 2 s fade; no filter on pages",
+ "downloaded_original": "/data/nfs/datasets/historical-omr/shared/tklebel/arche_mahler_1201/piano_sets/scans/973263/N_V_31_08.tif",
+ "page_description": "p. 4 of the two-hand piano reduction of Symphony 5 (Edition Peters 10264, early 20th century print); continuation page",
+ "time_signature": {
+  "on_scan": "none printed (continuation page)",
+  "ours": "none",
+  "verdict": "right: nothing to read",
+  "checked_by": "looked at the scan, 2026-12-01"
+ },
+ "our_numbers": "7 systems, 558 notes, 30 of 39 bars add up (one run, per-system bar-sum, no note truth)",
+ "judgement": "Clean by eye: every system plausible and close to the scan. Best page of the set for the slide; sound is the first 40 s of 108 s."
+}

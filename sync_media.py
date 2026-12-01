@@ -6,7 +6,6 @@ SRC = Path("/data/nfs/ruggsea/historical-omr/docs/pitch_media")
 DST = Path(__file__).parent / "media"
 SKIP = ["olimpic_o0049"]  # its line is the third system of olimpic_page_6404150_p8, which replaces it
 ARCH_KEEP = ["N_V_31_08", "N_LE_31_10"]  # printed piano reductions, Public Domain Mark on image and record (archive_thomas); the Luehl manuscript pages have an In Copyright record, so they stay out of the public deck
-_OLD =  # the two pages the archive worker judged readable; the others are weak, one is a copyrighted print
 FALLBACK = {"olimpic_page_6404150_p8": "A whole OLiMPiC page: four systems of one song", "lieder_p008": "A whole page, camera-set scan (OpenScore Lieder)", "o0255": "Grazioso, with lyrics between the staves", "o0300": "Repeated chords under a vocal line", "o0474": "Dense sixteenths, pedal marks"}
 def png(src, dst):
     im = Image.open(src)

@@ -8,12 +8,6 @@
   },
   {
    "page": false,
-   "id": "archive_thomas",
-   "title": "archive_thomas",
-   "src": "OLiMPiC scanned (CC BY-SA 4.0)"
-  },
-  {
-   "page": false,
    "id": "olimpic_o0383",
    "title": "OLiMPiC scanned, line o0383",
    "src": "OLiMPiC scanned (CC BY-SA 4.0)"
@@ -27,12 +21,12 @@
  ],
  "archive": [
   {
-   "id": "N_V_36_02",
-   "title": "Der Trauermarsch der V.\u00a0Symphonie [handschriftliche Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden]"
+   "id": "N_LE_31_10",
+   "title": "Das Lied von der Erde [Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden von Josef Venantius von W\u00f6ss]"
   },
   {
-   "id": "N_V_36_03",
-   "title": "Der Trauermarsch der V.\u00a0Symphonie [handschriftliche Bearbeitung f\u00fcr Klavier zu zwei H\u00e4nden]"
+   "id": "N_V_31_08",
+   "title": "Symphonie No.\u00a05 f\u00fcr grosses Orchester [Klavierauszug zu zwei H\u00e4nden mit handschriftlichen Eintragungen]"
   }
  ]
 }

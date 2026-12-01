@@ -1,0 +1,33 @@
+{
+ "item": "N_LE_31_10",
+ "archive": "ARCHE (Austrian Centre for Digital Humanities), Gustav Mahler Archive of the Internationale Gustav Mahler Gesellschaft, collection https://arche.acdh.oeaw.ac.at/browser/metadata/937837",
+ "page_url": "https://arche.acdh.oeaw.ac.at/api/969557",
+ "page_handle": [
+  "https://hdl.handle.net/21.11115/0000-0014-0787-A"
+ ],
+ "source_title": "Das Lied von der Erde [Bearbeitung für Klavier zu zwei Händen von Josef Venantius von Wöss]",
+ "source_record_url": "https://arche.acdh.oeaw.ac.at/api/969551",
+ "source_handle": [
+  "https://hdl.handle.net/21.11115/0000-0014-0758-0"
+ ],
+ "archive_description_de": "Werktitel: Das Lied von der Erde für Tenor, Alt (Bariton) und Orchester (Hans Bethge, Sommer 1908–1909) GMW 49-O. Format: Original. Kategorie: Druckerzeugnis. Bewahrungsort: Internationale Gustav Mahler Gesellschaft. Personen/Institutionen: Bearbeiter: Josef Venantius von Wöss. Autor (Text): Hans Bethge, Li Bo. Wien: Universal Edition. Seiten: 97. Kommentar: Bearbeitung für Klavier zu zwei Händen mit deutschem Text, eingerichtet von Josef Venantius von Wöss; Universal Edition (Nr. 3391, auf den Notenseiten U.E. 3391.8152).",
+ "library_url": [
+  "https://www.gustav-mahler.org/archiv/musikalische_quellen_n/N_LE_31.pdf",
+  "https://www.gustav-mahler.org/libraryid/14497"
+ ],
+ "licence_page_image": "Public Domain Mark 1.0",
+ "licence_source_record": "Public Domain Mark 1.0",
+ "access": "public",
+ "model_run_by": "Thomas Klebel (tklebel), 2026-12-01; hero1.mix50.s0.avgB, beam 8 bar-sum rerank, whole-page MusicXML from /data/nfs/datasets/historical-omr/shared/tklebel/arche_mahler_1201/piano_sets/out/hero1.mix50.s0.avgB.beam8rerank.pianocrop/",
+ "post_processing": "Tim voice-block reset, Verovio, ops/demo_play.py; mp3 = first 40 s with a 2 s fade; no filter on pages",
+ "downloaded_original": "/data/nfs/datasets/historical-omr/shared/tklebel/arche_mahler_1201/piano_sets/scans/969551/N_LE_31_10.tif",
+ "page_description": "p. 8 of the two-hand piano reduction of Das Lied von der Erde by Josef Venantius von Woess (Universal Edition 3391); the scan also has a printed voice staff that the piano crop leaves out",
+ "time_signature": {
+  "on_scan": "none printed (continuation page)",
+  "ours": "none",
+  "verdict": "right: nothing to read",
+  "checked_by": "looked at the scan, 2026-12-01"
+ },
+ "our_numbers": "4 systems, 231 notes, 19 of 21 bars add up (one run, per-system bar-sum, no note truth)",
+ "judgement": "Near-perfect piano part by eye (arpeggios, trills, glissando). Voice line not read by design. Sound is the first 40 s of 44 s."
+}
