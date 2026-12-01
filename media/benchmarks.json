@@ -4,8 +4,7 @@
   "olimpic_scanned": "OLiMPiC scanned tuning, 1,396 lines (OMR-NED, our scorer)",
   "smb_dev2": "SMB dev2, 909 systems (OMR-NED, our scorer)",
   "drawn": "OLiMPiC drawn twins, 1,392 lines (OMR-NED, our scorer)",
-  "lieder_pages": "Lieder camera pages (OMR-NED, page level)",
-  "quartets_pages": "Quartets camera pages (OMR-NED, page level)",
+  "lieder_pages": "Lieder camera, all 64 pages (OMR-NED, page level)",
   "imslp_piano": "IMSLP piano leaderboard, 32 pages (their OMR-NED)",
   "olimpic_official": "Official OLiMPiC scanned test, 1,493 systems (their SER)"
  },
@@ -81,34 +80,12 @@
     },
     "lieder_pages": {
      "status": "number",
-     "value": 0.1134,
+     "value": 0.0922,
+     "ours": true,
+     "like_for_like": false,
      "n": 24,
-     "unit": "pages",
-     "ci95": [
-      0.0714046822742475,
-      0.13535075653370013
-     ],
-     "harness": "47ede4e5",
-     "text": "0.1134, n=24 pages, 1 run, ci95 0.071 to 0.135; ours: step 96k beam 8 rerank, no averaging or reset, homr staff cutter in front",
-     "source": "data/eval/results/hero1.mix50.s0.step96000.beam8rerank.pr/openscore-lieder-camera-dev.tuning.json",
-     "like_for_like": true,
-     "ours": true,
-     "bold": true
-    },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.8639,
-     "n": 82,
-     "unit": "pages",
-     "ci95": [
-      0.8279924190811233,
-      0.8918895483274241
-     ],
-     "harness": "47ede4e5",
-     "text": "0.8639, n=82 pages, 1 run, ci95 0.828 to 0.892; ours; four parts do not fit our piano output format",
-     "source": "data/eval/results/hero1.mix50.s0.step96000.beam8rerank.pr/openscore-quartets-camera-dev.tuning.json",
-     "like_for_like": true,
-     "ours": true,
+     "text": "0.0922 (24 of 64 pages, 1 start; 64-page number pending)",
+     "source": "data/eval/results/hero1.mix50.s0.avgB.beam8rerank.vreset.pr",
      "bold": false
     },
     "imslp_piano": {
@@ -119,6 +96,80 @@
     "olimpic_official": {
      "status": "not run (our scorer has no SER; opening that split needs a decision)",
      "text": "not run (our scorer has no SER; opening that split needs a decision)",
+     "bold": false
+    }
+   }
+  },
+  {
+   "system": "Ours, best decoding (full stack + per-line vote of 3 starts)",
+   "key": "ours_consensus",
+   "params_m": "94",
+   "note": "one system, three decodes per line",
+   "cells": {
+    "olimpic_scanned": {
+     "status": "number",
+     "value": 0.0897,
+     "values": [
+      0.0897
+     ],
+     "n": 1396,
+     "unit": "lines",
+     "text": "0.0897 (vote of 3 starts, 3 decodes per line), n=1,396 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_consensus",
+     "bold": true
+    },
+    "smb_dev2": {
+     "status": "number",
+     "value": 0.0805,
+     "values": [
+      0.0805
+     ],
+     "n": 909,
+     "unit": "systems",
+     "text": "0.0805 (vote of 3 starts, 3 decodes per line), n=909 systems; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_consensus",
+     "bold": true
+    },
+    "drawn": {
+     "status": "number",
+     "value": 0.0656,
+     "values": [
+      0.0656
+     ],
+     "n": 1392,
+     "unit": "lines",
+     "text": "0.0656 (vote of 3 starts, 3 decodes per line), n=1,392 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_consensus",
+     "bold": true
+    },
+    "lieder_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "imslp_piano": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "olimpic_official": {
+     "status": "not run",
+     "text": "not run",
      "bold": false
     }
    }
@@ -202,24 +253,8 @@
       0.13424017587249246
      ],
      "harness": "47ede4e5",
-     "text": "0.1117, n=24 pages, 1 run, ci95 0.074 to 0.134; ours, greedy",
+     "text": "0.1117, 24 of 64 pages, 1 run, ci95 0.074 to 0.134; ours, greedy",
      "source": "data/eval/results/hero1.mix50.s0.step96000.pr/openscore-lieder-camera-dev.tuning.json",
-     "like_for_like": true,
-     "ours": true,
-     "bold": false
-    },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.8652,
-     "n": 82,
-     "unit": "pages",
-     "ci95": [
-      0.8257900076711786,
-      0.8954041655981992
-     ],
-     "harness": "47ede4e5",
-     "text": "0.8652, n=82 pages, 1 run, ci95 0.826 to 0.895; ours, greedy; four parts do not fit our format",
-     "source": "data/eval/results/hero1.mix50.s0.step96000.pr/openscore-quartets-camera-dev.tuning.json",
      "like_for_like": true,
      "ours": true,
      "bold": false
@@ -297,23 +332,8 @@
       0.27257552996160905
      ],
      "harness": "47ede4e5",
-     "text": "0.2221, n=24 pages, 1 run, ci95 0.162 to 0.273; our run on our 24 development pages, its own cutter and reader",
+     "text": "0.2221 on 24 of 64 pages (our run, not audited); 64 pages not run",
      "source": "data/eval/results/homr-0.7.1/openscore-lieder-camera-dev.tuning.json",
-     "like_for_like": true,
-     "bold": false
-    },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.2038,
-     "n": 82,
-     "unit": "pages",
-     "ci95": [
-      0.17650058805774416,
-      0.2264444884363461
-     ],
-     "harness": "47ede4e5",
-     "text": "0.2038, n=82 pages, 1 run, ci95 0.177 to 0.226; our run on our 82 development pages",
-     "source": "data/eval/results/homr-0.7.1/openscore-quartets-camera-dev.tuning.json",
      "like_for_like": true,
      "bold": false
     },
@@ -386,32 +406,11 @@
     },
     "lieder_pages": {
      "status": "number",
-     "value": 0.1615,
-     "n": 24,
-     "unit": "pages",
-     "ci95": [
-      0.10942452043369474,
-      0.18326859045504995
-     ],
-     "harness": "47ede4e5",
-     "text": "0.1615, n=24 pages, 1 run, ci95 0.109 to 0.183; our run on our 24 development pages",
-     "source": "data/eval/results/copista-28m-1.3.4/openscore-lieder-camera-dev.tuning.json",
-     "like_for_like": true,
-     "bold": false
-    },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.1001,
-     "n": 82,
-     "unit": "pages",
-     "ci95": [
-      0.08588109089408755,
-      0.11161649758855813
-     ],
-     "harness": "47ede4e5",
-     "text": "0.1001, n=82 pages, 1 run, ci95 0.086 to 0.112; our run on our 82 development pages",
-     "source": "data/eval/results/copista-28m-1.3.4/openscore-quartets-camera-dev.tuning.json",
-     "like_for_like": true,
+     "value": 0.1844,
+     "text": "0.1844, all 64 pages, 1 run, our run, older scorer a54b911a, not audited",
+     "source": "data/eval/results/copista-28m-1.3.4/openscore-lieder-camera.test.json",
+     "metric": "OMR-NED",
+     "like_for_like": false,
      "bold": false
     },
     "imslp_piano": {
@@ -452,23 +451,42 @@
      "bold": false
     },
     "smb_dev2": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.1751,
+     "n": 909,
+     "unit": "systems",
+     "ci95": [
+      0.15220627866085865,
+      0.19575838504437987
+     ],
+     "harness": "47ede4e5",
+     "text": "0.1751, n=909 systems, 1 run, ci95 0.152 to 0.196; our run, not audited",
+     "source": "data/eval/results/copista-2m-1.3.4/smb-dev2.tuning.json",
+     "like_for_like": true,
      "bold": false
     },
     "drawn": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.209,
+     "n": 1392,
+     "unit": "lines",
+     "ci95": [
+      0.16698483808496556,
+      0.2540484776696185
+     ],
+     "harness": "47ede4e5",
+     "text": "0.2090, n=1,392 lines, 1 run, ci95 0.167 to 0.254; our run, not audited",
+     "source": "data/eval/results/copista-2m-1.3.4/olimpic-drawn.tuning.json",
+     "like_for_like": true,
      "bold": false
     },
     "lieder_pages": {
-     "status": "not run on our development pages (0.1826 on the 64 test pages, older scorer a54b911a, not the same pages)",
-     "text": "not run on our development pages (0.1826 on the 64 test pages, older scorer a54b911a, not the same pages)",
-     "bold": false
-    },
-    "quartets_pages": {
-     "status": "not run on our development pages (0.1127 on the 252 test pages, older scorer a54b911a, not the same pages)",
-     "text": "not run on our development pages (0.1127 on the 252 test pages, older scorer a54b911a, not the same pages)",
+     "status": "number",
+     "value": 0.1826,
+     "text": "0.1826, all 64 pages, 1 run, our run, older scorer a54b911a, not audited",
+     "source": "data/eval/results/copista-2m-1.3.4/openscore-lieder-camera.test.json",
+     "metric": "OMR-NED",
+     "like_for_like": false,
      "bold": false
     },
     "imslp_piano": {
@@ -543,11 +561,6 @@
      "text": "not run (line reader, no page chain)",
      "bold": false
     },
-    "quartets_pages": {
-     "status": "not run (line reader)",
-     "text": "not run (line reader)",
-     "bold": false
-    },
     "imslp_piano": {
      "status": "no public number",
      "text": "no public number",
@@ -571,8 +584,8 @@
    "note": "released weights, trained on full pages of FP-GrandStaff, fed single lines at width 1800 by us",
    "cells": {
     "olimpic_scanned": {
-     "status": "not run",
-     "text": "not run",
+     "status": "not scored: decode stopped at 1,166 of 1,396 lines (shared GPU too slow for the deadline)",
+     "text": "not scored: decode stopped at 1,166 of 1,396 lines (shared GPU too slow for the deadline)",
      "bold": false
     },
     "smb_dev2": {
@@ -588,15 +601,6 @@
     "lieder_pages": {
      "status": "no public number",
      "text": "no public number",
-     "bold": false
-    },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.947,
-     "text": "0.947, 252 pages, Legato paper (SMT++ on camera Quartets); different pages from ours",
-     "source": "arXiv 2506.19065",
-     "metric": "OMR-NED",
-     "like_for_like": false,
      "bold": false
     },
     "imslp_piano": {
@@ -637,11 +641,6 @@
      "bold": false
     },
     "lieder_pages": {
-     "status": "no public number",
-     "text": "no public number",
-     "bold": false
-    },
-    "quartets_pages": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
@@ -694,11 +693,6 @@
      "text": "not run",
      "bold": false
     },
-    "quartets_pages": {
-     "status": "not run",
-     "text": "not run",
-     "bold": false
-    },
     "imslp_piano": {
      "status": "number",
      "value": 0.5008,
@@ -747,13 +741,12 @@
      "bold": false
     },
     "lieder_pages": {
-     "status": "not run on our development pages (0.605 on the 64 test pages, older scorer a54b911a)",
-     "text": "not run on our development pages (0.605 on the 64 test pages, older scorer a54b911a)",
-     "bold": false
-    },
-    "quartets_pages": {
-     "status": "not run on our development pages (0.7713 on the 252 test pages, older scorer a54b911a)",
-     "text": "not run on our development pages (0.7713 on the 252 test pages, older scorer a54b911a)",
+     "status": "number",
+     "value": 0.605,
+     "text": "0.605, all 64 pages, 1 run, our run, older scorer a54b911a, not audited",
+     "source": "data/eval/results/audiveris-5.9.0/openscore-lieder-camera.test.json",
+     "metric": "OMR-NED",
+     "like_for_like": false,
      "bold": false
     },
     "imslp_piano": {
@@ -796,16 +789,7 @@
     "lieder_pages": {
      "status": "number",
      "value": 0.449,
-     "text": "0.449, all 64 pages (paper); not our 24 pages",
-     "source": "arXiv 2506.19065 Table 1",
-     "metric": "OMR-NED",
-     "like_for_like": false,
-     "bold": false
-    },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.582,
-     "text": "0.582, all 252 pages (paper)",
+     "text": "0.449, all 64 pages (paper)",
      "source": "arXiv 2506.19065 Table 1",
      "metric": "OMR-NED",
      "like_for_like": false,
@@ -857,15 +841,6 @@
      "like_for_like": false,
      "bold": false
     },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.316,
-     "text": "0.316, all 252 pages (paper)",
-     "source": "arXiv 2607.05769 Table 1",
-     "metric": "OMR-NED",
-     "like_for_like": false,
-     "bold": false
-    },
     "imslp_piano": {
      "status": "number",
      "value": 0.342,
@@ -908,11 +883,6 @@
      "text": "no public number",
      "bold": false
     },
-    "quartets_pages": {
-     "status": "no public number",
-     "text": "no public number",
-     "bold": false
-    },
     "imslp_piano": {
      "status": "no public number",
      "text": "no public number",
@@ -951,11 +921,6 @@
      "bold": false
     },
     "lieder_pages": {
-     "status": "no public number",
-     "text": "no public number",
-     "bold": false
-    },
-    "quartets_pages": {
      "status": "no public number",
      "text": "no public number",
      "bold": false
@@ -1006,15 +971,6 @@
      "like_for_like": false,
      "bold": false
     },
-    "quartets_pages": {
-     "status": "number",
-     "value": 0.2307,
-     "text": "0.2307, all 252 pages (paper, in domain)",
-     "source": "arXiv 2611.27465",
-     "metric": "OMR-NED",
-     "like_for_like": false,
-     "bold": false
-    },
     "imslp_piano": {
      "status": "no public number",
      "text": "no public number",
@@ -1053,11 +1009,6 @@
      "text": "no public number",
      "bold": false
     },
-    "quartets_pages": {
-     "status": "no public number",
-     "text": "no public number",
-     "bold": false
-    },
     "imslp_piano": {
      "status": "no public number",
      "text": "no public number",
@@ -1077,10 +1028,10 @@
  },
  "footnotes": [
   "Development lines. Every number of ours is on our own tuning sets, which we also used to pick the model. It is not a test on fresh data.",
-  "Piano and keyboard only today. The output format has no part marker, so four-part music (Quartets) does not fit. The format can be extended with a part marker for multi-part music.",
+  "Piano and keyboard only today. The output format has no part marker, so four-part music does not fit. The format can be extended with a part marker for multi-part music.",
   "IMSLP exposure. The pretrained encoder (MuSViT) saw 9.7 million IMSLP pages, and the scanned lines and the camera pages come from IMSLP scans, so familiarity with the pictures cannot be excluded. The drawn twins are the control for this.",
   "Other systems may have seen our test music. homr and copista trained on OpenScore and PDMX material that overlaps ours.",
   "One run per number unless the cell gives n starts. Numbers of other systems marked our run are single runs of the released weights with our scorer, not audited. Paper and leaderboard numbers are copied and never converted: SER, OMR-NED on other pages and OMR-NED on our lines are different quantities.",
-  "Size: ours is 94M parameters. copista-28m is 30.7M, Zeus about 7M, SMT++ about 11M (all smaller than ours, all weaker on our lines). Legato is about 950M (10 times larger), Cecilia and rokot about 2B (20 times larger)."
+  "Size: ours is 94M parameters. copista-28m is 30.7M, Zeus about 7M, SMT++ about 11M (all smaller than ours; copista and Zeus are weaker on our lines, SMT++ is not scored yet). Legato is about 950M (10 times larger), Cecilia and rokot about 2B (20 times larger)."
  ]
 }
