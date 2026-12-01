@@ -1240,8 +1240,11 @@
      "bold": false
     },
     "musicorpus": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.9912,
+     "text": "0.9912, n=198 pages, 1 run; 173 of 198 pages gave no output, counted 1.0; manifest scorer, harness run pending; our run, not audited",
+     "source": "docs/reviews/matrix_1201.md (worker matrix)",
+     "like_for_like": false,
      "bold": false
     },
     "smb_pages": {
@@ -1301,14 +1304,24 @@
      "bold": false
     },
     "drawn": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.3398,
+     "n": 1392,
+     "unit": "lines",
+     "ci95": [
+      0.2903092923473788,
+      0.39123213331323403
+     ],
+     "harness": "47ede4e5",
+     "text": "0.3398, n=1,392 lines, 1 run, ci95 0.290 to 0.391; our run, not audited",
+     "source": "data/eval/results/audiveris-5.9.0/olimpic-drawn.tuning.json",
+     "like_for_like": true,
      "bold": false
     },
     "lieder_pages": {
      "status": "number",
      "value": 0.605,
-     "text": "0.605, all 64 pages, 1 run, our run, older scorer a54b911a, not audited",
+     "text": "0.605, all 64 pages, 1 run, our run, older scorer a54b911a, not audited; on our 24 development pages 0.5472 (our run, not audited)",
      "source": "data/eval/results/audiveris-5.9.0/openscore-lieder-camera.test.json",
      "metric": "OMR-NED",
      "like_for_like": false,
@@ -1338,8 +1351,11 @@
      "bold": false
     },
     "smb_pages": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.61,
+     "text": "0.6100, n=221 pages, 1 run; our run, not audited",
+     "source": "data/tmp_matrix (6 pages gave no output, counted 1.0)",
+     "like_for_like": true,
      "bold": false
     },
     "confirm": {
