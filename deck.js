@@ -113,6 +113,8 @@ function sizeChart(rows){
   const bj=await getJSON("media/benchmarks.json");
   benchTable(bj&&bj.columns&&bj.rows? bj : BENCH);
   sizeChart((bj&&bj.sizes)||SIZES);
+  const cs=["assets/cut/consort.jpg","assets/cut/weiss-oval.jpg","assets/cut/heaven.jpg"];
+  document.querySelectorAll(".slides>section:not(.title-slide)").forEach((s,i)=>{const im=new Image();im.className="corner";im.alt="";im.loading="lazy";im.src=cs[i%3];s.append(im);});
   Reveal.initialize({hash:true,controls:true,progress:true,slideNumber:"c/t",transition:"fade",width:1400,height:800,margin:.04,plugins:[RevealNotes]});
   Reveal.on("slidechanged",stopAudio);
 })();
