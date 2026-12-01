@@ -70,8 +70,12 @@
      "bold": true
     },
     "lieder_pages": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.0848,
+     "text": "0.0848 (24 of 64 pages, 1 run; pooled + triplet repair; development result, not audited)",
+     "source": "worker matrix",
+     "ours": true,
+     "like_for_like": false,
      "bold": false
     },
     "imslp_piano": {
@@ -85,14 +89,22 @@
      "bold": false
     },
     "musicorpus": {
-     "status": "not run",
-     "text": "not run",
-     "bold": false
+     "status": "number",
+     "value": 0.7378,
+     "text": "0.7378, n=198 pages, 1 run; ours, pooled + triplet repair, homr cutter; development result, not audited",
+     "source": "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.triplet.vreset.pr/musicorpus-val.tuning.json",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
     },
     "smb_pages": {
-     "status": "pending",
-     "text": "pending",
-     "bold": false
+     "status": "number",
+     "value": 0.0867,
+     "text": "0.0867, n=221 pages, 1 run, pooled + triplet repair; homr cutter + our reader; development result, not audited",
+     "source": "data/tmp_pagereader_beam/pool3repair/smb-dev2-pages",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
     },
     "ser_dev": {
      "status": "not computed",
@@ -199,14 +211,22 @@
      "bold": false
     },
     "musicorpus": {
-     "status": "not run",
-     "text": "not run",
-     "bold": false
+     "status": "number",
+     "value": 0.7574,
+     "text": "0.7574, n=198 pages, 1 run; ours, full stack, mean of 3 starts, homr cutter; development result, not audited",
+     "source": "data/eval/results/hero1.mix50.s<k>.avgB.pr/musicorpus-val.tuning.json",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
     },
     "smb_pages": {
-     "status": "pending",
-     "text": "pending",
-     "bold": false
+     "status": "number",
+     "value": 0.0962,
+     "text": "0.0962, n=221 pages, mean of 3 starts, full stack; homr cutter + our reader; development result, not audited",
+     "source": "worker matrix, data/tmp_pagereader*/",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
     },
     "ser_dev": {
      "status": "not computed",
@@ -297,14 +317,22 @@
      "bold": false
     },
     "musicorpus": {
-     "status": "not run",
-     "text": "not run",
-     "bold": false
+     "status": "number",
+     "value": 0.7372,
+     "text": "0.7372, n=198 pages, 1 run; ours, pooled b16, homr cutter; development result, not audited",
+     "source": "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.vreset.pr/musicorpus-val.tuning.json",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
     },
     "smb_pages": {
-     "status": "pending",
-     "text": "pending",
-     "bold": false
+     "status": "number",
+     "value": 0.0888,
+     "text": "0.0888, n=221 pages, 1 run, pooled b16; homr cutter + our reader; development result, not audited",
+     "source": "data/tmp_pagereader_beam/pool3/smb-dev2-pages",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
     },
     "ser_dev": {
      "status": "number",
@@ -410,9 +438,13 @@
      "bold": true
     },
     "smb_pages": {
-     "status": "pending",
-     "text": "pending",
-     "bold": false
+     "status": "number",
+     "value": 0.0926,
+     "text": "0.0926, n=221 pages, 1 run, consensus of 3 starts; homr cutter + our reader; development result, not audited",
+     "source": "worker matrix, data/tmp_pagereader*/",
+     "like_for_like": true,
+     "ours": true,
+     "bold": true
     },
     "ser_dev": {
      "status": "number",
@@ -1093,8 +1125,11 @@
      "bold": false
     },
     "lieder_pages": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.5636,
+     "text": "0.5636 on 24 of 64 pages, 1 run; our run, not audited",
+     "source": "data/eval/results/transcoda-59M-zeroshot-v1.pr/openscore-lieder-camera-dev.tuning.json",
+     "like_for_like": false,
      "bold": false
     },
     "imslp_piano": {
@@ -1117,8 +1152,11 @@
      "bold": false
     },
     "smb_pages": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.6635,
+     "text": "0.6635, n=221 pages, 1 run; our run, not audited",
+     "source": "data/tmp_matrix/transcoda/smb-dev2-pages",
+     "like_for_like": true,
      "bold": false
     },
     "ser_dev": {
@@ -1193,8 +1231,12 @@
      "bold": false
     },
     "musicorpus": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.9734,
+     "text": "0.9734, n=198 pages, 1 run; our run, 127 of 198 pages gave no output, counted 1.0, not audited",
+     "source": "data/eval/results/audiveris-5.9.0/musicorpus-val.tuning.json",
+     "like_for_like": true,
+     "ours": false,
      "bold": false
     },
     "smb_pages": {
