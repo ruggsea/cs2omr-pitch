@@ -12,6 +12,90 @@
  },
  "rows": [
   {
+   "system": "cs2omr, pooled (test-time scaling) + triplet repair",
+   "key": "ours_pool_repair",
+   "params_m": "94",
+   "note": "Alina's triplet repair (PR #175) on the pooled outputs; 3 beam-16 decodes per line",
+   "cells": {
+    "olimpic_scanned": {
+     "status": "number",
+     "value": 0.0812,
+     "values": [
+      0.0812
+     ],
+     "n": 1396,
+     "unit": "lines",
+     "text": "0.0812 (3 beam-16 decodes per line, pooled, triplet repair), n=1,396 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.triplet"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool_repair",
+     "bold": true
+    },
+    "smb_dev2": {
+     "status": "number",
+     "value": 0.074,
+     "values": [
+      0.074
+     ],
+     "n": 909,
+     "unit": "systems",
+     "text": "0.0740 (3 beam-16 decodes per line, pooled, triplet repair), n=909 systems; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.triplet"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool_repair",
+     "bold": true
+    },
+    "drawn": {
+     "status": "number",
+     "value": 0.0571,
+     "values": [
+      0.0571
+     ],
+     "n": 1392,
+     "unit": "lines",
+     "text": "0.0571 (3 beam-16 decodes per line, pooled, triplet repair), n=1,392 lines; development result, not audited",
+     "source": [
+      "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.triplet"
+     ],
+     "ours": true,
+     "like_for_like": true,
+     "label": "ours_pool_repair",
+     "bold": true
+    },
+    "lieder_pages": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "imslp_piano": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "olimpic_official": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "musicorpus": {
+     "status": "not run",
+     "text": "not run",
+     "bold": false
+    },
+    "ser_dev": {
+     "status": "not computed",
+     "text": "not computed",
+     "bold": false
+    }
+   }
+  },
+  {
    "system": "Ours, full stack (averaged weights 96k-256k, beam 8 + bar-sum rerank, voice reset)",
    "key": "ours_full",
    "params_m": "94",
@@ -178,8 +262,13 @@
      "bold": true
     },
     "lieder_pages": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.0848,
+     "ours": true,
+     "like_for_like": false,
+     "n": 24,
+     "text": "0.0848 (24 of 64 pages, 1 run; development result, not audited)",
+     "source": "data/eval/results/hero1.mix50.tts.poolbar3.avgB.b16.vreset.pr",
      "bold": false
     },
     "imslp_piano": {
@@ -274,7 +363,7 @@
      "ours": true,
      "like_for_like": true,
      "n": 64,
-     "text": "0.1109, all 64 pages, 1 run: sum of edit distances over sum of predicted symbols; held-out 40 alone 0.1172, development 24 alone 0.0929; development result, not audited",
+     "text": "0.1109, all 64 pages, 1 run, sum of edit distances over sum of predicted symbols (page-weighted mean of dev 24 at 0.0929 and held-out 40 at 0.1172 is 0.1081); development result, not audited",
      "source": [
       "data/eval/results/hero1.mix50.consensus3.avgB.beam8rerank.vreset.pr",
       "pooled by worker pagestack"
@@ -906,13 +995,33 @@
      "bold": false
     },
     "smb_dev2": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.5077,
+     "n": 909,
+     "unit": "systems",
+     "ci95": [
+      0.45134831903407974,
+      0.5556517507636445
+     ],
+     "harness": "47ede4e5",
+     "text": "0.5077, n=909 systems, 1 run, ci95 0.451 to 0.556; our run on single lines, not audited",
+     "source": "data/eval/results/transcoda-59M-zeroshot-v1/smb-dev2.tuning.json",
+     "like_for_like": true,
      "bold": false
     },
     "drawn": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.3939,
+     "n": 1392,
+     "unit": "lines",
+     "ci95": [
+      0.3335676246877679,
+      0.45244778572416544
+     ],
+     "harness": "47ede4e5",
+     "text": "0.3939, n=1,392 lines, 1 run, ci95 0.334 to 0.452; our run on single lines, not audited",
+     "source": "data/eval/results/transcoda-59M-zeroshot-v1/olimpic-drawn.tuning.json",
+     "like_for_like": true,
      "bold": false
     },
     "lieder_pages": {
@@ -968,8 +1077,18 @@
      "bold": false
     },
     "smb_dev2": {
-     "status": "not run",
-     "text": "not run",
+     "status": "number",
+     "value": 0.661,
+     "n": 909,
+     "unit": "systems",
+     "ci95": [
+      0.6051744196981543,
+      0.7120478798529633
+     ],
+     "harness": "47ede4e5",
+     "text": "0.6610, n=909 systems, 1 run, ci95 0.605 to 0.712; our run, not audited",
+     "source": "data/eval/results/audiveris-5.9.0/smb-dev2.tuning.json",
+     "like_for_like": true,
      "bold": false
     },
     "drawn": {
